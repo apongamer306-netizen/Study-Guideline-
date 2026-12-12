@@ -108,6 +108,26 @@ input[type=text],input[type=password],input[type=time],input[type=number],select
 @media(max-width:600px){.top{padding:10px 12px;gap:8px}.top h1{font-size:16px}main{padding:0 10px 94px}.snav button{flex:none}.fm{padding:16px 14px 0}.savebar{margin-inline:-14px;padding-inline:14px}.ib .rb{width:40px;height:40px}}
 .savebar{justify-content:space-between}.savebar #vs{order:1}.savebar .b{margin-left:auto;order:2}.savebar{flex-direction:row}
 #hd{bottom:auto!important;top:calc(70px + env(safe-area-inset-top))}
+
+/* full screen + aurora */
+body{background:#070916}
+body::before,body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none}
+body::before{background:radial-gradient(55vw 60vh at 8% 8%,#4f46e566,transparent 70%),radial-gradient(50vw 55vh at 95% 18%,#0891b244,transparent 70%),radial-gradient(60vw 60vh at 70% 105%,#a21caf4d,transparent 70%),radial-gradient(40vw 40vh at 10% 100%,#2563eb33,transparent 70%)}
+body::after{background-image:radial-gradient(#ffffff17 1px,transparent 1.3px);background-size:26px 26px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000,transparent 80%);mask-image:radial-gradient(ellipse at 50% 40%,#000,transparent 80%)}
+.top,main{max-width:none}.top{padding-inline:22px}main{padding-inline:22px}
+.pg>.chat,#p-tasks>*,#p-set{max-width:none}
+.nav{width:calc(100% - 44px)}.nav button{flex-direction:row;justify-content:center;gap:10px;font-size:15.5px;padding:13px 4px}
+.gl{background:linear-gradient(160deg,#ffffff14,#ffffff05 55%,#ffffff0a);backdrop-filter:blur(26px) saturate(140%);-webkit-backdrop-filter:blur(26px) saturate(140%)}
+.cl{background:radial-gradient(75% 70% at 50% 45%,color-mix(in srgb,var(--k) 22%,transparent),#ffffff05)}
+.hero{background:radial-gradient(90% 70% at 50% 0%,color-mix(in srgb,var(--k) 30%,transparent),#ffffff07 75%)}
+.clock{height:min(60dvh,40vw);border-radius:50%;box-shadow:0 0 0 10px #ffffff0a,0 0 0 11px #ffffff1f,0 30px 70px #000a,0 0 90px color-mix(in srgb,var(--k) 35%,transparent)}
+#dig{margin-top:22px;letter-spacing:.02em}
+.chip{background:color-mix(in srgb,var(--k) 85%,#fff);padding:5px 20px}
+#nl{font-size:clamp(30px,6dvh,52px)}#cd{font-size:clamp(56px,14dvh,120px);text-shadow:0 0 40px color-mix(in srgb,var(--k) 55%,transparent)}
+.hero .bar,.hero .nx{max-width:680px}.nx{border:1px solid var(--gb)}.bar i{background:linear-gradient(90deg,color-mix(in srgb,var(--k) 55%,#fff0),var(--k))}
+@media(min-width:1000px){.g2{grid-template-columns:1fr 1fr;align-content:start}.pane:not([hidden]):is([data-s=voice],[data-s=look]){display:grid;grid-template-columns:1fr 1fr;align-content:start}.pane>button{justify-self:start}}
+@media(max-width:860px){.clock{height:min(29dvh,60vw)}#dig{margin-top:14px}#cd{font-size:clamp(40px,8dvh,64px)}#nl{font-size:26px}}
+@media(max-width:600px){.top,main{padding-inline:10px}.nav{width:calc(100% - 16px)}.nav button{flex-direction:column;gap:2px;font-size:13px;padding:8px 2px}}
 </style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Noto+Sans+Bengali:wght@500;700&family=Baloo+Da+2:wght@500;700&family=Tiro+Bangla&display=swap"></head><body>
 <div class="app">
 <header class="top"><div class="logo"><svg class="ic" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11.500V17c3 2.500 9 2.500 12 0v-5.500M22 9v6"/></svg></div><div><h1 data-t="title">HSC ২০২৭ স্টাডি কোচ</h1><small id="dt"></small></div><div class="sp"></div>
@@ -129,7 +149,7 @@ input[type=text],input[type=password],input[type=time],input[type=number],select
 <dialog id="sd"><h2 style="margin:0 0 12px" data-t="dlg">📚 আজ কোন বিষয় কখন</h2><div id="hsl"></div><div class="row"><button class="b g" onclick="sd.close()" data-t="close">বন্ধ করো</button></div></dialog>
 <div id="hd" style="position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#000c;border:1px solid var(--gb);padding:8px 16px;border-radius:99px;display:none;z-index:9;font-size:14px;max-width:90vw"></div>
 <script>
-const APP_VER=15;
+const APP_VER=16;
 const $=i=>document.getElementById(i),m=s=>{const[a,b]=s.split(':');return a*60+ +b};
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
 const S={key:LS('g:key')||'',text:LS('g:text')||'gemini-flash-latest',tts:LS('g:tts')||'gemini-3.8-flash-lite-tts',aiv:LS('g:aiv')!='0',lang:LS('g:lang')||'bn',vo:LS('g:vo')!='0',name:LS('g:name')||'সাথী',wake:LS('g:wake')!='0',sci:+(LS('g:sci')||20),voice:LS('g:voice')||'Leda',loc:LS('g:loc')=='1'};
