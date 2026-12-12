@@ -128,6 +128,48 @@ body::after{background-image:radial-gradient(#ffffff17 1px,transparent 1.3px);ba
 @media(min-width:1000px){.g2{grid-template-columns:1fr 1fr;align-content:start}.pane:not([hidden]):is([data-s=voice],[data-s=look]){display:grid;grid-template-columns:1fr 1fr;align-content:start}.pane>button{justify-self:start}}
 @media(max-width:860px){.clock{height:min(29dvh,60vw)}#dig{margin-top:14px}#cd{font-size:clamp(40px,8dvh,64px)}#nl{font-size:26px}}
 @media(max-width:600px){.top,main{padding-inline:10px}.nav{width:calc(100% - 16px)}.nav button{flex-direction:column;gap:2px;font-size:13px;padding:8px 2px}}
+
+/* v17: graphite dashboard */
+:root{--card:#14151b;--gb:#ffffff14;--mut:#9496a5;--ac:#e9e9f2;--grad:#f1f1f6}
+body{background:radial-gradient(90vw 55vh at 50% -15%,#23243a,#0a0b0f 70%) #0a0b0f}body::before{display:none}body::after{opacity:.45}
+.gl,.nav,.snav,.it,.dy,.seg button{background:var(--card);border:1px solid var(--gb);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:inset 0 1px 0 #ffffff0d,0 16px 40px #0007}
+.it{border-left:3px solid var(--k);box-shadow:none}
+.nav button.on,.snav button.on,.seg button.on,.dy.on,button.b:not(.g),.m.u{background:var(--grad);color:#101116;box-shadow:0 6px 20px #0006}.dy.on small,.dy.on i{color:#101116}
+.logo{background:var(--grad);color:#101116;box-shadow:none}
+#p-home.on{display:grid;grid-template-columns:1.35fr 1fr .85fr;grid-template-rows:minmax(0,1fr);gap:14px}
+.hero{background:radial-gradient(80% 55% at 50% 45%,color-mix(in srgb,var(--k) 13%,transparent),transparent),var(--card);border-color:var(--gb);justify-content:safe center;overflow:auto}
+.hero .bar{display:none}.hero #nl{font-size:clamp(26px,4.6dvh,40px);margin-top:8px}
+.ring{position:relative;width:min(36dvh,100%,330px);aspect-ratio:1;flex:none;margin:12px 0;display:grid;place-items:center}.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke:#ffffff10;stroke-width:5}.ring #rp{stroke:var(--k);stroke-linecap:round;stroke-dasharray:100;transition:stroke-dashoffset 1s linear;filter:drop-shadow(0 0 5px var(--k))}
+.ring #cd{margin:0;font-size:clamp(34px,8dvh,68px);text-shadow:none}
+.line{overflow:auto}.line h3{margin:0 0 14px;font-size:17px}.line ol{list-style:none;margin:0;padding:0}
+.line li{position:relative;padding:0 0 17px 24px;display:flex;flex-direction:column}.line li::before{content:"";position:absolute;left:3px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--c2)}
+.line li::after{content:"";position:absolute;left:7px;top:20px;bottom:2px;width:1px;background:var(--gb)}.line li:last-child::after{display:none}
+.line time{font-size:13px;color:var(--mut)}.line b{font-weight:600}.line li.now b{font-size:19px}.line li.now::before{box-shadow:0 0 0 5px color-mix(in srgb,var(--c2) 25%,transparent)}
+.side{display:flex;flex-direction:column;gap:14px;min-height:0;overflow:auto}
+.side .cl{flex:1;padding:14px;background:var(--card);border-color:var(--gb)}.side .clock{height:auto;width:min(100%,25dvh);box-shadow:0 0 0 6px #ffffff0a,0 14px 30px #000a}.side #dig{margin-top:14px;font-size:22px}
+.stat{flex:none;display:flex;flex-direction:column;padding:14px 18px}.stat span,.stat em{font-style:normal;font-size:13.5px;color:var(--mut)}.stat strong{font-size:27px;line-height:1.35}
+.seg2{display:flex;gap:4px;margin-top:4px}.seg2 i{flex:1;height:6px;border-radius:6px;background:#ffffff17}.seg2 i.on{background:#3ddc97}
+@media(max-width:900px){#p-home.on{grid-template-columns:1fr;grid-template-rows:none;grid-auto-rows:max-content;overflow:auto}.line,.side,.hero{overflow:visible}.side .clock{width:min(60vw,220px)}}
+.ring svg{overflow:visible}#hd{top:calc(16px + env(safe-area-inset-top))!important}
+
+/* v18: no vertical scroll, side pages */
+main{padding-inline:46px}
+#al,#ar{position:fixed;z-index:6;transform:translateY(-50%);width:38px;height:62px;border-radius:14px;border:1px solid var(--gb);background:#1c1d25;color:#fff;font-size:28px;cursor:pointer;box-shadow:0 8px 24px #0008}
+#al{left:4px}#ar{right:4px}#al:disabled,#ar:disabled{opacity:.25;cursor:default}#al[hidden],#ar[hidden],#dots[hidden]{display:none}
+#dots{position:fixed;left:50%;transform:translateX(-50%);z-index:6;display:flex;gap:6px;pointer-events:none}#dots i{width:6px;height:6px;border-radius:9px;background:#ffffff40}#dots i.on{width:18px;background:#fff}
+#p-tasks>.gl.scr{overflow:hidden;padding:16px}
+#ls{display:block!important;height:100%;overflow:hidden;columns:2;column-gap:14px;column-fill:auto}
+.it,#ls>.row,.pane>div:not([id]),.pane>.cb,#x-app>.row,#x-watch>.row{break-inside:avoid}
+.fm.scr{overflow:hidden;min-height:0}.fm h2{margin-bottom:10px}
+.pane:not([hidden]),.pane:not([hidden]):is([data-s=voice],[data-s=look]){display:block;flex:1 1 0;min-height:0;overflow:hidden;columns:2;column-gap:16px;column-fill:auto;max-width:none;padding:0 0 4px}
+.fm>.pane{flex-shrink:1}.pane>*,#x-pray>*,#x-study>*,#x-app>*,#x-watch>*{margin-bottom:10px!important}.savebar{padding-block:9px}
+.line{display:flex;flex-direction:column;overflow:hidden}.line ol{flex:1;min-height:0;overflow:hidden;columns:1;column-gap:20px;column-fill:auto}.line li{break-inside:avoid}
+.side,.hero{overflow:hidden}
+@media(max-width:900px){main{padding-inline:30px}#al,#ar{width:26px;height:50px}#al{left:2px}#ar{right:2px}
+#ls,.pane:not([hidden]),.pane:not([hidden]):is([data-s=voice],[data-s=look]){columns:1}
+#p-home.on{grid-template-columns:none;grid-template-rows:100%;grid-auto-flow:column;grid-auto-columns:100%;overflow:hidden}
+.line{overflow:hidden}.side{overflow:hidden}}
 </style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Noto+Sans+Bengali:wght@500;700&family=Baloo+Da+2:wght@500;700&family=Tiro+Bangla&display=swap"></head><body>
 <div class="app">
 <header class="top"><div class="logo"><svg class="ic" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11.500V17c3 2.500 9 2.500 12 0v-5.500M22 9v6"/></svg></div><div><h1 data-t="title">HSC ২০২৭ স্টাডি কোচ</h1><small id="dt"></small></div><div class="sp"></div>
@@ -149,7 +191,7 @@ body::after{background-image:radial-gradient(#ffffff17 1px,transparent 1.3px);ba
 <dialog id="sd"><h2 style="margin:0 0 12px" data-t="dlg">📚 আজ কোন বিষয় কখন</h2><div id="hsl"></div><div class="row"><button class="b g" onclick="sd.close()" data-t="close">বন্ধ করো</button></div></dialog>
 <div id="hd" style="position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#000c;border:1px solid var(--gb);padding:8px 16px;border-radius:99px;display:none;z-index:9;font-size:14px;max-width:90vw"></div>
 <script>
-const APP_VER=16;
+const APP_VER=18;
 const $=i=>document.getElementById(i),m=s=>{const[a,b]=s.split(':');return a*60+ +b};
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
 const S={key:LS('g:key')||'',text:LS('g:text')||'gemini-flash-latest',tts:LS('g:tts')||'gemini-3.8-flash-lite-tts',aiv:LS('g:aiv')!='0',lang:LS('g:lang')||'bn',vo:LS('g:vo')!='0',name:LS('g:name')||'সাথী',wake:LS('g:wake')!='0',sci:+(LS('g:sci')||20),voice:LS('g:voice')||'Leda',loc:LS('g:loc')=='1'};
@@ -372,4 +414,36 @@ addEventListener('click',()=>{if(S.wake&&(!wk||wkBlk)){wkBlk=false;wakeStart()}}
 setInterval(()=>{if(S.wake&&SR&&!wkBlk&&!wkOn)wakeStart()},10000);
 build();fill();setFont(LS('g:font')||'Hind Siliguri');$('k11').onchange=e=>setFont(e.target.value);netUI();add(T2(`আসসালামু আলাইকুম! আমি ${S.name}, তোমার স্টাডি সহকারী। লিখো, বলো, বা ছবি দিয়ে যেকোনো পড়ার সমস্যা জিজ্ঞেস করো।`,`Hello! I'm ${S.name}, your study assistant. Type, speak, or send a photo of any study problem.`),'a');
 dial();tick();setInterval(tick,1000);if(S.wake)wakeStart();upInit();
+
+/* ড্যাশবোর্ড */
+(function(){const h=$('p-home'),cl=h.querySelector('.cl'),hero=h.querySelector('.hero'),mk=(c,x)=>{const e=document.createElement('div');e.className=c;e.innerHTML=x||'';return e};
+const ring=mk('ring','<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/><circle id="rp" cx="60" cy="60" r="54" pathLength="100"/></svg>');ring.appendChild($('cd'));hero.insertBefore(ring,hero.querySelector('.bar'));
+const line=mk('gl line'),side=mk('side'),st=mk('gl stat'),pr=mk('gl stat');side.append(cl,st,pr);h.append(line,side);
+const put=(e,x)=>{if(e._x!==x){e._x=x;e.innerHTML=x}};
+function dash(){const n=new Date(),d=n.getDay(),mi=n.getHours()*60+n.getMinutes(),P=PL[d]||[];
+$('rp').style.strokeDashoffset=100-(parseFloat($('pb').style.width)||0);
+put(line,`<h3>${T2('আজকের সময়সূচি','Today’s schedule')}</h3><ol>`+P.filter(b=>b.b>mi).map(b=>`<li class="${b.a<=mi?'now':''}" style="--c2:${K[b.t][1]}"><time>${fmt(b.a)}</time><b>${TL(b.l)}</b></li>`).join('')+'</ol>');
+const S2=P.filter(b=>b.t=='s'),dn=S2.filter(b=>done(b.i)).length;
+put(st,`<span>${T2('আজকের পড়া','Study today')}</span><strong>${bd(dn)} / ${bd(S2.length)}</strong><div class="seg2">${S2.map(b=>`<i class="${done(b.i)?'on':''}"></i>`).join('')}</div>`);
+const q=P.find(b=>b.t=='p'&&b.a>mi);
+put(pr,`<span>${T2('পরের নামাজ','Next prayer')}</span><strong>${q?fmt(q.a):'—'}</strong><em>${q?TL(q.l):T2('আজ আর বাকি নেই','None left today')}</em>`)}
+dash();setInterval(dash,1000)})();
+
+/* এক স্ক্রিন + পাশে স্লাইড */
+(function(){const mk=(id,t)=>{const e=document.createElement(t?'button':'div');e.id=id;if(t){e.textContent=t;e.setAttribute('aria-label',id=='al'?'আগের পাতা':'পরের পাতা')}document.body.appendChild(e);return e};
+const L=mk('al','‹'),R=mk('ar','›'),D=mk('dots');
+const act=()=>{const q=document.querySelector('.pg.on');if(!q)return;const c=q.id=='p-home'?[q,q.querySelector('.line ol')]:q.id=='p-tasks'?[$('ls')]:q.id=='p-set'?[q.querySelector('.pane:not([hidden])')]:[];
+return c.find(e=>e&&e.scrollWidth>e.clientWidth+6&&getComputedStyle(e).overflowX=='hidden')};
+const step=e=>e.clientWidth+(parseFloat(getComputedStyle(e).columnGap)||0);
+function ui(){const e=act();L.hidden=R.hidden=D.hidden=!e||!!document.querySelector('dialog[open]');if(!e)return;const n=Math.ceil((e.scrollWidth-e.clientWidth-6)/step(e))+1,i=e.scrollLeft>=e.scrollWidth-e.clientWidth-6?n-1:Math.round(e.scrollLeft/step(e));
+L.disabled=i<=0;R.disabled=i>=n-1;const r=e.getBoundingClientRect(),y=r.top+r.height/2+'px';L.style.top=R.style.top=y;D.style.top=Math.min(r.bottom+2,innerHeight-8)+'px';
+const h=Array.from({length:n},(_,k)=>`<i class="${k==i?'on':''}"></i>`).join('');if(D._h!==h){D._h=h;D.innerHTML=h}}
+function go(d){const e=act();if(!e)return;e.scrollTo({left:(Math.round(e.scrollLeft/step(e))+d)*step(e),behavior:'smooth'});setTimeout(ui,420)}
+L.onclick=()=>go(-1);R.onclick=()=>go(1);
+let x=null,y=0,w=0;const skip=t=>t.closest('input,select,button,textarea,.snav,.days,.seg,dialog');
+addEventListener('pointerdown',v=>{x=skip(v.target)?null:v.clientX;y=v.clientY});
+addEventListener('pointerup',v=>{if(x===null)return;const dx=v.clientX-x;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(v.clientY-y))go(dx<0?1:-1);x=null});
+addEventListener('pointercancel',()=>x=null);
+addEventListener('wheel',v=>{if(!act()||skip(v.target)||Date.now()<w)return;const d=Math.abs(v.deltaX)>Math.abs(v.deltaY)?v.deltaX:v.deltaY;if(Math.abs(d)<12)return;w=Date.now()+450;go(d>0?1:-1)},{passive:true});
+$('p-set').addEventListener('click',()=>setTimeout(ui,30));setInterval(ui,400)})();
 </script></body></html>
