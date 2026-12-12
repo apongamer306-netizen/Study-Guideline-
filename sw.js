@@ -1,5 +1,26 @@
-const C='hsc-v6',F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)));self.skipWaiting()});
-self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
-self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
-e.respondWith(fetch(e.request).then(r=>{const x=r.clone();caches.open(C).then(c=>c.put(e.request,x));return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match('index.html'))))});
+// অ্যাপ লক: সেভ করা ভার্সনই চলবে, শুধু অ্যাপের আপডেট বাটন এটা বদলায়
+const APP='coach-app';
+const PAGE=new URL('index.html',self.registration.scope).href;
+self.addEventListener('install',e=>e.waitUntil((async()=>{
+  const c=await caches.open(APP);
+  if(!await c.match(PAGE)){const r=await fetch(PAGE,{cache:'no-store'});if(!r.ok)throw new Error('install');await c.put(PAGE,r)}
+  await self.skipWaiting();
+})()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+  for(const k of await caches.keys())if(k!==APP)await caches.delete(k);
+  await self.clients.claim();
+})()));
+self.addEventListener('fetch',e=>{
+  const q=e.request,u=new URL(q.url);
+  if(q.method!=='GET'||u.origin!==location.origin)return;
+  const root=self.registration.scope;
+  if(q.mode==='navigate'&&[new URL(root).pathname,new URL(PAGE).pathname].includes(u.pathname)){
+    e.respondWith(caches.open(APP).then(async c=>(await c.match(PAGE))||fetch(q)));return;
+  }
+  if(u.search)return; // ভার্সন চেক সরাসরি ইন্টারনেট থেকে
+  // আইকন ও ম্যানিফেস্ট: প্রথমবার সেভ, পরে সেভ করা কপি
+  e.respondWith(caches.open(APP).then(async c=>{
+    const hit=await c.match(q);if(hit)return hit;
+    const r=await fetch(q);if(r.ok)c.put(q,r.clone());return r;
+  }));
+});
