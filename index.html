@@ -170,6 +170,11 @@ main{padding-inline:46px}
 #ls,.pane:not([hidden]),.pane:not([hidden]):is([data-s=voice],[data-s=look]){columns:1}
 #p-home.on{grid-template-columns:none;grid-template-rows:100%;grid-auto-flow:column;grid-auto-columns:100%;overflow:hidden}
 .line{overflow:hidden}.side{overflow:hidden}}
+
+/* v19: navy blue selection */
+:root{--grad:#1e3a8a;--ac:#2f56c9}
+.nav button.on,.snav button.on,.seg button.on,.dy.on,button.b:not(.g),.m.u{background:var(--grad);color:#fff;border-color:#4a6fd8;box-shadow:inset 0 0 0 1px #4a6fd8,0 6px 18px #0006}
+.dy.on small,.dy.on i{color:#fff}.logo{background:var(--grad);color:#fff;box-shadow:inset 0 0 0 1px #4a6fd8}
 </style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Noto+Sans+Bengali:wght@500;700&family=Baloo+Da+2:wght@500;700&family=Tiro+Bangla&display=swap"></head><body>
 <div class="app">
 <header class="top"><div class="logo"><svg class="ic" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11.500V17c3 2.500 9 2.500 12 0v-5.500M22 9v6"/></svg></div><div><h1 data-t="title">HSC ২০২৭ স্টাডি কোচ</h1><small id="dt"></small></div><div class="sp"></div>
@@ -191,7 +196,7 @@ main{padding-inline:46px}
 <dialog id="sd"><h2 style="margin:0 0 12px" data-t="dlg">📚 আজ কোন বিষয় কখন</h2><div id="hsl"></div><div class="row"><button class="b g" onclick="sd.close()" data-t="close">বন্ধ করো</button></div></dialog>
 <div id="hd" style="position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#000c;border:1px solid var(--gb);padding:8px 16px;border-radius:99px;display:none;z-index:9;font-size:14px;max-width:90vw"></div>
 <script>
-const APP_VER=18;
+const APP_VER=19;
 const $=i=>document.getElementById(i),m=s=>{const[a,b]=s.split(':');return a*60+ +b};
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
 const S={key:LS('g:key')||'',text:LS('g:text')||'gemini-flash-latest',tts:LS('g:tts')||'gemini-3.8-flash-lite-tts',aiv:LS('g:aiv')!='0',lang:LS('g:lang')||'bn',vo:LS('g:vo')!='0',name:LS('g:name')||'সাথী',wake:LS('g:wake')!='0',sci:+(LS('g:sci')||20),voice:LS('g:voice')||'Leda',loc:LS('g:loc')=='1'};
