@@ -5,83 +5,90 @@
 <meta name="theme-color" content="#060914"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
 <style>
-:root{--bg:#060914;--tx:#eef0fa;--mut:#8f96b3;--g:rgba(255,255,255,.055);--gb:rgba(255,255,255,.1);--ac:#7c83ff;--s:#7c83ff;--c:#ff9a52;--t:#7d8397;--f:#3ddc97;--r:#35d0e8;--o:#c58bff;--z:#94a3b8;color-scheme:dark}
+:root{--bg:#060914;--tx:#eef0fa;--mut:#8f96b3;--g:rgba(255,255,255,.055);--gb:rgba(255,255,255,.1);--ac:#7c83ff;--s:#7c83ff;--c:#ff9a52;--t:#7d8397;--f:#3ddc97;--r:#35d0e8;--o:#c58bff;--z:#94a3b8;--k:#7c83ff;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;min-height:100vh;color:var(--tx);font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;background:radial-gradient(900px 520px at 0% -10%,#4338ca55,transparent),radial-gradient(800px 500px at 100% 0%,#0e749044,transparent),radial-gradient(700px 500px at 50% 110%,#a21caf33,transparent),var(--bg);background-attachment:fixed;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-.w{max-width:760px;margin:auto;padding:16px}
-.top{display:flex;align-items:center;gap:12px;padding:6px 4px 14px}
-.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#6366f1,#a855f7);display:grid;place-items:center;font-size:25px;box-shadow:0 8px 28px #7c3aed77}
-.top h1{margin:0;font-size:21px;line-height:1.2;background:linear-gradient(90deg,#fff,#b9bdff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.top small{color:var(--mut)}.sp{flex:1}
+html,body{height:100%;margin:0;overflow:hidden}
+body{color:var(--tx);font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;background:radial-gradient(900px 520px at 0% -10%,#4338ca55,transparent),radial-gradient(800px 500px at 100% 0%,#0e749044,transparent),radial-gradient(700px 500px at 50% 110%,#a21caf33,transparent),var(--bg)}
+.app{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.top{display:flex;align-items:center;gap:12px;padding:10px 14px;flex-wrap:wrap}
+.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#6366f1,#a855f7);display:grid;place-items:center;font-size:22px;box-shadow:0 8px 28px #7c3aed77}
+.top h1{margin:0;font-size:19px;line-height:1.15;background:linear-gradient(90deg,#fff,#b9bdff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top small{color:var(--mut);font-size:12.5px}.sp{flex:1}
 .pill{font-size:12px;padding:4px 11px;border-radius:99px;background:var(--g);border:1px solid var(--gb);white-space:nowrap}
-.nav{position:sticky;top:8px;z-index:5;display:flex;gap:6px;padding:6px;border-radius:22px;background:rgba(12,16,36,.8);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--gb);box-shadow:0 10px 30px #0008;margin-bottom:16px}
-.nav button{flex:1;font:inherit;font-size:14.5px;font-weight:600;color:var(--mut);background:transparent;border:0;border-radius:16px;padding:10px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;transition:.2s}
-.nav button span{font-size:19px}.nav button.on{color:#fff;background:linear-gradient(135deg,#6366f1,#8b5cf6);box-shadow:0 6px 20px #6366f177}
-.pg{display:none}.pg.on{display:block;animation:fi .3s}@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
-.gl{background:var(--g);border:1px solid var(--gb);border-radius:26px;padding:22px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 10px 40px #0006;margin-bottom:16px}
-.hero{text-align:center;background:linear-gradient(165deg,color-mix(in srgb,var(--k) 22%,transparent),rgba(255,255,255,.04) 60%);border-color:color-mix(in srgb,var(--k) 45%,transparent)}
-.clock{width:min(300px,78vw);margin:0 auto;display:block;filter:drop-shadow(0 12px 30px color-mix(in srgb,var(--k) 40%,transparent))}
-#dig{font-size:30px;font-weight:700;margin-top:6px;font-variant-numeric:tabular-nums}
-.chip{display:inline-block;padding:3px 16px;border-radius:99px;font-size:13px;font-weight:700;color:#0b1020;background:var(--k);margin-top:12px}
-#nl{font-size:28px;font-weight:700;margin:6px 0 0}.mut{color:var(--mut);font-size:14px}
-#cd{font-size:46px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:6px}
-.bar{height:10px;background:#ffffff14;border-radius:9px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;width:0;border-radius:9px;background:var(--k);box-shadow:0 0 14px var(--k);transition:width 1s linear}
-.nx{margin-top:10px;padding:11px 14px;border-radius:16px;background:#ffffff0c;font-size:14.5px}
-button.b{font:inherit;font-weight:600;border:0;border-radius:14px;padding:11px 18px;cursor:pointer;color:#fff;background:linear-gradient(135deg,#6366f1,#8b5cf6);box-shadow:0 6px 20px #6366f155}
+.nav{display:flex;gap:4px;padding:5px;border-radius:20px;background:rgba(12,16,36,.8);border:1px solid var(--gb);flex:0 1 560px}
+.nav button{flex:1;font:inherit;font-size:13.5px;font-weight:600;color:var(--mut);background:transparent;border:0;border-radius:15px;padding:7px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;transition:.2s}
+.nav button span{font-size:17px;line-height:1.2}.nav button.on{color:#fff;background:linear-gradient(135deg,#6366f1,#8b5cf6);box-shadow:0 6px 18px #6366f177}
+@media(max-width:760px){.nav{order:3;flex:1 1 100%}.sp{display:none}.top{justify-content:space-between}}
+main{flex:1;min-height:0;padding:0 14px 14px}
+.pg{display:none;height:100%;min-height:0}.pg.on{display:flex;flex-direction:column;gap:12px;animation:fi .3s}@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+#p-home.on{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:860px){#p-home.on{grid-template-columns:1fr;grid-template-rows:auto 1fr}}
+.gl{background:var(--g);border:1px solid var(--gb);border-radius:26px;padding:18px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 10px 40px #0006;min-height:0}
+.cl{display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(165deg,color-mix(in srgb,var(--k) 16%,transparent),rgba(255,255,255,.03))}
+.clock{height:min(58dvh,42vw);aspect-ratio:1;filter:drop-shadow(0 12px 30px color-mix(in srgb,var(--k) 40%,transparent))}
+@media(max-width:860px){.clock{height:min(32dvh,64vw)}.cl{padding:10px}}
+#dig{font-size:clamp(22px,4dvh,32px);font-weight:700;margin-top:6px}
+.hero{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-color:color-mix(in srgb,var(--k) 45%,transparent);background:linear-gradient(165deg,color-mix(in srgb,var(--k) 22%,transparent),rgba(255,255,255,.04) 60%)}
+.chip{display:inline-block;padding:3px 16px;border-radius:99px;font-size:13px;font-weight:700;color:#0b1020;background:var(--k)}
+#nl{font-size:clamp(24px,4.4dvh,34px);font-weight:700;margin:8px 0 0}.mut{color:var(--mut);font-size:14px}
+#cd{font-size:clamp(40px,9dvh,72px);font-weight:700;font-variant-numeric:tabular-nums;margin-top:6px;line-height:1.1}
+.bar{height:10px;width:100%;background:#ffffff14;border-radius:9px;overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;width:0;border-radius:9px;background:var(--k);box-shadow:0 0 14px var(--k);transition:width 1s linear}
+.nx{width:100%;padding:10px 14px;border-radius:16px;background:#ffffff0c;font-size:14.5px}
+button.b{font:inherit;font-weight:600;border:0;border-radius:14px;padding:10px 18px;cursor:pointer;color:#fff;background:linear-gradient(135deg,#6366f1,#8b5cf6);box-shadow:0 6px 20px #6366f155}
 button.b.g{background:var(--g);border:1px solid var(--gb);box-shadow:none}
-.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
-.it{display:flex;align-items:center;gap:12px;padding:11px 13px;margin-bottom:7px;border-radius:15px;border-left:4px solid var(--k);background:#ffffff08}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.it{display:flex;align-items:center;gap:12px;padding:10px 13px;margin-bottom:7px;border-radius:15px;border-left:4px solid var(--k);background:#ffffff08}
 .it.cur{background:color-mix(in srgb,var(--k) 20%,transparent);box-shadow:0 0 0 1px var(--k)}.it.past{opacity:.45}.it .tm{min-width:150px;font-size:13px;color:var(--mut)}.it b{flex:1;font-weight:500}.it input{width:20px;height:20px;accent-color:#7c83ff}
-h2{margin:0 0 12px;font-size:18px}
-.chat{display:flex;flex-direction:column;height:calc(100vh - 230px);min-height:380px}
-#log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:9px;padding:4px 2px}
-.m{max-width:86%;padding:10px 14px;border-radius:18px;font-size:15px;white-space:pre-wrap}.m.u{align-self:flex-end;background:linear-gradient(135deg,#6366f1,#8b5cf6)}.m.a{align-self:flex-start;background:#ffffff12}
-.ib{display:flex;gap:8px;margin-top:10px}.ib input,.fm input,.fm select{font:inherit;color:var(--tx);background:#ffffff0d;border:1px solid var(--gb);border-radius:14px;padding:11px 14px;outline:0}.ib input{flex:1}
-.mic{width:48px;height:48px;border-radius:50%;border:0;font-size:20px;cursor:pointer;background:linear-gradient(135deg,#ec4899,#8b5cf6);color:#fff}.mic.on{animation:pu 1s infinite}
+.scr{flex:1;overflow:auto}.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));column-gap:12px}
+@media(max-width:480px){.g2{grid-template-columns:1fr}.it .tm{min-width:120px}}
+.chat{flex:1;display:flex;flex-direction:column}.chat h2{margin:0 0 8px;font-size:17px}
+#log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:9px;padding:4px 2px;min-height:0}
+.m{max-width:88%;padding:10px 14px;border-radius:18px;font-size:15px;white-space:pre-wrap;line-height:1.5}.m.u{align-self:flex-end;background:linear-gradient(135deg,#6366f1,#8b5cf6)}.m.a{align-self:flex-start;background:#ffffff12}
+.ib{display:flex;gap:8px;margin-top:10px;align-items:center}.ib input[type=text]{flex:1}
+input[type=text],input[type=password],select{font:inherit;color:var(--tx);background:#ffffff0d;border:1px solid var(--gb);border-radius:14px;padding:10px 14px;outline:0;width:100%}select option{background:#141a30}
+.rb{width:46px;height:46px;border-radius:50%;border:0;font-size:19px;cursor:pointer;color:#fff;flex:none}.mic{background:linear-gradient(135deg,#ec4899,#8b5cf6)}.at{background:var(--g);border:1px solid var(--gb)}.mic.on{animation:pu 1s infinite}
 @keyframes pu{0%{box-shadow:0 0 0 0 #ec4899aa}100%{box-shadow:0 0 0 18px #ec489900}}
-.days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px}
-.dy{flex:1;min-width:62px;font:inherit;color:var(--tx);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 6px;border-radius:18px;background:var(--g);border:1px solid var(--gb)}
-.dy small{color:var(--mut);font-size:13px}.dy b{font-size:21px}.dy i{font-style:normal;font-size:11px;color:#7dffc0}
+#pv{display:none;align-items:center;gap:10px;margin-top:8px}#pv img{height:64px;border-radius:10px}#pv button{border:0;border-radius:50%;width:28px;height:28px;cursor:pointer}
+.days{display:flex;gap:8px;overflow-x:auto;flex:none}
+.dy{flex:1;min-width:62px;font:inherit;color:var(--tx);cursor:pointer;display:flex;flex-direction:column;align-items:center;padding:7px 6px;border-radius:18px;background:var(--g);border:1px solid var(--gb)}
+.dy small{color:var(--mut);font-size:13px}.dy b{font-size:20px;line-height:1.2}.dy i{font-style:normal;font-size:11px;color:#7dffc0}
 .dy.on{background:linear-gradient(160deg,#6366f1,#a855f7);border-color:transparent;box-shadow:0 8px 26px #7c3aed66}.dy.on small,.dy.on i{color:#fff}
-.fm label{display:block;margin:14px 0 5px;font-size:14px;color:var(--mut)}.fm input,.fm select{width:100%}.fm .cb{display:flex;gap:8px;align-items:center;color:var(--tx)}.fm .cb input{width:20px;height:20px}
+.fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:4px 18px;align-content:start}.fm h2{grid-column:1/-1;margin:0}.fm label{display:block;margin:10px 0 4px;font-size:14px;color:var(--mut)}.fm .cb{display:flex;gap:8px;align-items:center;color:var(--tx)}.fm .cb input{width:20px;height:20px}.fm .wd{grid-column:1/-1}
 a{color:#9aa0ff}
+dialog{background:#141a30;color:var(--tx);border:1px solid var(--gb);border-radius:22px;padding:20px;width:min(520px,94vw);max-height:84dvh}dialog::backdrop{background:#000a}
 </style></head><body>
-<div class="w">
-<div class="top"><div class="logo">🎓</div><div><h1>HSC ২০২৭ স্টাডি কোচ</h1><small id="dt"></small></div><div class="sp"></div><span class="pill" id="net"></span><button class="b g" id="ins" style="display:none;padding:8px 12px">⬇</button></div>
+<div class="app">
+<header class="top"><div class="logo">🎓</div><div><h1>HSC ২০২৭ স্টাডি কোচ</h1><small id="dt"></small></div><div class="sp"></div>
 <nav class="nav" id="nav"><button data-p="home" class="on"><span>🏠</span>হোম</button><button data-p="chat"><span>🤖</span>এআই চ্যাট</button><button data-p="tasks"><span>📋</span>ডেইলি টাস্ক</button><button data-p="set"><span>⚙</span>সেটিংস</button></nav>
-
+<div class="sp"></div><span class="pill" id="net"></span><button class="b g" id="ins" style="display:none;padding:7px 12px">⬇ ইনস্টল</button></header>
+<main>
 <section class="pg on" id="p-home">
-<div class="gl hero" id="hero">
-<svg class="clock" viewBox="0 0 200 200"><defs><radialGradient id="fc" cx="50%" cy="40%"><stop offset="0" stop-color="#1c2347"/><stop offset="1" stop-color="#0a0e22"/></radialGradient></defs>
+<div class="gl cl"><svg class="clock" viewBox="0 0 200 200"><defs><radialGradient id="fc" cx="50%" cy="40%"><stop offset="0" stop-color="#1c2347"/><stop offset="1" stop-color="#0a0e22"/></radialGradient></defs>
 <circle cx="100" cy="100" r="98" fill="url(#fc)" stroke="var(--k)" stroke-width="2.5"/><g id="tk"></g>
-<line id="hh" x1="100" y1="100" x2="100" y2="56" stroke="#fff" stroke-width="5" stroke-linecap="round"/><line id="mh" x1="100" y1="100" x2="100" y2="34" stroke="#cfd3ff" stroke-width="3.2" stroke-linecap="round"/><line id="sh" x1="100" y1="112" x2="100" y2="26" stroke="var(--k)" stroke-width="1.6" stroke-linecap="round"/><circle cx="100" cy="100" r="5" fill="var(--k)"/></svg>
-<div id="dig"></div>
-<span class="chip" id="ch"></span><div id="nl"></div><div class="mut" id="nr"></div><div id="cd"></div>
+<line id="hh" x1="100" y1="100" x2="100" y2="56" stroke="#fff" stroke-width="5" stroke-linecap="round"/><line id="mh" x1="100" y1="100" x2="100" y2="34" stroke="#cfd3ff" stroke-width="3.2" stroke-linecap="round"/><line id="sh" x1="100" y1="112" x2="100" y2="26" stroke="var(--k)" stroke-width="1.6" stroke-linecap="round"/><circle cx="100" cy="100" r="5" fill="var(--k)"/></svg><div id="dig"></div></div>
+<div class="gl hero"><span class="chip" id="ch"></span><div id="nl"></div><div class="mut" id="nr"></div><div id="cd"></div>
 <div class="bar"><i id="pb"></i></div><div class="nx" id="nx"></div>
-<div class="row"><button class="b" id="ack" style="display:none">✋ পড়া শুরু করেছি</button></div></div>
-<div class="gl"><h2>📚 আজ কোন বিষয় কখন</h2><div id="hs"></div></div>
+<div class="row"><button class="b" id="ack" style="display:none">✋ পড়া শুরু করেছি</button><button class="b g" id="sb">📚 আজকের বিষয়</button></div></div>
 </section>
-
-<section class="pg" id="p-chat"><div class="gl chat"><h2>🤖 এআই কোচ <span class="mut" id="am"></span></h2><div id="log"></div>
-<div class="ib"><button class="mic" id="mic">🎤</button><input id="q" placeholder="লিখো বা মাইকে বলো…"><button class="b" id="send">পাঠাও</button></div></div></section>
-
-<section class="pg" id="p-tasks"><div class="days" id="tb"></div><div class="gl"><div id="ls"></div></div></section>
-
-<section class="pg" id="p-set"><div class="gl fm"><h2>⚙ সেটিংস</h2>
-<label>Gemini API Key (<a href="https://aistudio.google.com/apikey" target="_blank">ফ্রিতে এখান থেকে নাও</a>)</label><input type="password" id="k1" placeholder="AIza…">
-<label>ভাষা (সময় ও সংখ্যা)</label><select id="k5"><option value="bn">বাংলা</option><option value="en">English</option></select>
-<label>টেক্সট মডেল (এআই কোচ)</label><input type="text" id="k2">
-<label>ভয়েস মডেল (বাংলা কথা)</label><input type="text" id="k3">
-<label class="cb"><input type="checkbox" id="k4"> রিমাইন্ডারেও Gemini ভয়েস ব্যবহার করো (অনলাইনে)</label>
-<label class="cb"><input type="checkbox" id="k6"> রিমাইন্ডার ভয়েস চালু</label>
-<div class="row" style="justify-content:flex-start"><button class="b" id="sv">💾 সেভ</button><button class="b g" id="test">🔈 ভয়েস টেস্ট</button></div>
-<p class="mut" id="vs"></p>
-<p class="mut">Key শুধু তোমার ডিভাইসেই থাকে। Key না থাকলে বা অফলাইনে ব্রাউজারের ভয়েস ও বিপ চলবে।</p></div></section>
-</div>
+<section class="pg" id="p-chat"><div class="gl chat"><h2>🤖 <span id="an"></span> <span class="mut" id="am"></span></h2><div id="log"></div><div id="pv"></div>
+<div class="ib"><button class="rb at" id="att" title="ছবি দাও">📎</button><input type="file" id="fl" accept="image/*" hidden><button class="rb mic" id="mic">🎤</button><input type="text" id="q" placeholder="লিখো, মাইকে বলো বা ছবি দাও…"><button class="b" id="send">পাঠাও</button></div></div></section>
+<section class="pg" id="p-tasks"><div class="days" id="tb"></div><div class="gl scr"><div id="ls" class="g2"></div></div></section>
+<section class="pg" id="p-set"><div class="gl scr fm"><h2>⚙ সেটিংস</h2>
+<div><label>Gemini API Key (<a href="https://aistudio.google.com/apikey" target="_blank">ফ্রিতে নাও</a>)</label><input type="password" id="k1" placeholder="AIza…"></div>
+<div><label>ভাষা (সময় ও সংখ্যা)</label><select id="k5"><option value="bn">বাংলা</option><option value="en">English</option></select></div>
+<div><label>এআই সহকারীর নাম (ডাকলে সাড়া দেবে)</label><input type="text" id="k7"></div>
+<div><label>টেক্সট মডেল</label><input type="text" id="k2"></div>
+<div><label>ভয়েস মডেল</label><input type="text" id="k3"></div>
+<div><label class="cb"><input type="checkbox" id="k8"> 🎙 সবসময় শুনবে ("হেই সাথী" বললে সাড়া দেবে)</label><label class="cb"><input type="checkbox" id="k4"> রিমাইন্ডারেও Gemini ভয়েস (অনলাইনে)</label><label class="cb"><input type="checkbox" id="k6"> রিমাইন্ডার ভয়েস চালু</label></div>
+<div class="wd row" style="justify-content:flex-start"><button class="b" id="sv">💾 সেভ</button><button class="b g" id="test">🔈 ভয়েস টেস্ট</button></div>
+<p class="mut wd" id="vs"></p>
+<div class="wd mut"><b>🚀 স্টার্টআপে চালু করতে:</b> অ্যাপ ইনস্টল করা থাকলে Chrome-এ chrome://apps (Edge-এ edge://apps) খুলে অ্যাপে রাইট-ক্লিক করো, তারপর সাইন-ইনের সময় চালু হওয়ার অপশনটা (Start app when you sign in) অন করো। না পেলে Win+R চেপে shell:startup লিখে Enter দাও, ওই ফোল্ডারে অ্যাপের শর্টকাট কপি করো। ওয়েব অ্যাপ নিজে স্টার্টআপে যোগ হতে পারে না, তাই এটা একবার নিজে করতে হয়। মাইক সবসময় শুনতে অ্যাপটা খোলা থাকতে হয়।<br>Key শুধু তোমার ডিভাইসেই থাকে।</div></div></section>
+</main></div>
+<dialog id="sd"><h2 style="margin:0 0 12px">📚 আজ কোন বিষয় কখন</h2><div id="hsl"></div><div class="row"><button class="b g" onclick="sd.close()">বন্ধ করো</button></div></dialog>
 <script>
 const $=i=>document.getElementById(i),m=s=>{const[a,b]=s.split(':');return a*60+ +b};
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
-const S={key:LS('g:key')||'',text:LS('g:text')||'gemini-flash-latest',tts:LS('g:tts')||'gemini-3.8-flash-lite-tts',aiv:LS('g:aiv')!='0',lang:LS('g:lang')||'bn',vo:LS('g:vo')!='0'};
+const S={key:LS('g:key')||'',text:LS('g:text')||'gemini-flash-latest',tts:LS('g:tts')||'gemini-3.8-flash-lite-tts',aiv:LS('g:aiv')!='0',lang:LS('g:lang')||'bn',vo:LS('g:vo')!='0',name:LS('g:name')||'সাথী',wake:LS('g:wake')=='1'};
 const bd=s=>S.lang=='bn'?String(s).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]):String(s);
 const fmt=x=>{x%=1440;const h=Math.floor(x/60),n=x%60,t=bd(((h+11)%12+1)+':'+String(n).padStart(2,'0'));if(S.lang=='en')return t+' '+(h<12?'AM':'PM');return(h<12?'সকাল':h<15?'দুপুর':h<18?'বিকাল':h<20?'সন্ধ্যা':'রাত')+' '+t};
 const K={s:['পড়া','var(--s)'],c:['কোচিং','var(--c)'],t:['যাতায়াত','var(--t)'],f:['খাওয়া','var(--f)'],r:['বিশ্রাম','var(--r)'],o:['রুটিন','var(--o)'],z:['ঘুম','var(--z)']};
@@ -97,8 +104,8 @@ const dk=d=>[6,1,3].includes(d)?'A':[0,2,4].includes(d)?'B':'C';
 const PL={};let c=0;[6,0,1,2,3,4,5].forEach(d=>PL[d]=TP[dk(d)].map((b,i)=>{const o={a:m(b[0]),b:m(b[1]),t:b[2],i};o.l=b[2]=='s'&&!b[3]?Q[c++%Q.length]:b[3];return o}));
 const blk=(d,x)=>PL[d].find(b=>x>=b.a&&x<b.b)||{a:x<330?-90:1350,b:x<330?330:1770,t:'z',l:'ঘুমের সময়',i:-1};
 const today=()=>new Date().toLocaleDateString('en-CA'),done=i=>LS('hsc:'+today()+':'+i)=='1';
-let V=S.vo,view=new Date().getDay(),lk='',lm=-1,t0=0,ack=false,nag=0,warn='',ctx,cur;
-const online=()=>navigator.onLine&&!!S.key;
+let V=S.vo,view=new Date().getDay(),lk='',lm=-1,t0=0,ack=false,nag=0,warn='',ctx,cur,mute=0,hist=[],img=null,wl=false,wt,wk,rec;
+const online=()=>navigator.onLine&&!!S.key,sd=$('sd');
 function dial(){let h='';for(let i=0;i<60;i++){const a=i*6*Math.PI/180,r1=i%5?90:83,r2=94;h+=`<line x1="${100+r1*Math.sin(a)}" y1="${100-r1*Math.cos(a)}" x2="${100+r2*Math.sin(a)}" y2="${100-r2*Math.cos(a)}" stroke="${i%5?'#ffffff40':'#fff'}" stroke-width="${i%5?1:2.4}"/>`}
 for(let i=1;i<=12;i++){const a=i*30*Math.PI/180;h+=`<text x="${100+68*Math.sin(a)}" y="${100-68*Math.cos(a)+5}" text-anchor="middle" fill="#dfe3ff" font-size="14" font-weight="600">${bd(i)}</text>`}$('tk').innerHTML=h}
 async function gem(model,body){const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':S.key},body:JSON.stringify(body)});if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,160));return r.json()}
@@ -110,52 +117,71 @@ try{cur&&cur.stop()}catch(e){}cur=ctx.createBufferSource();cur.buffer=buf;cur.co
 const beep=()=>{try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=880;g.gain.setValueAtTime(.25,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.6);o.start();o.stop(ctx.currentTime+.6)}catch(e){}};
 function local(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='bn-BD';const v=speechSynthesis.getVoices().find(v=>/^bn/i.test(v.lang));if(v)u.voice=v;u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 const toast=t=>{$('vs').textContent=t};
-async function say(t,force){if(!V&&!force)return;beep();
+async function say(t,force){if(!V&&!force)return;mute=Date.now()+4500;beep();
 if(online()&&S.aiv){try{await gtts(t);toast('🔊 Gemini ভয়েস চলছে');return}catch(e){toast('⚠ Gemini ভয়েস হয়নি: '+e.message.slice(0,130))}}
 else if(force)toast(!S.key?'Gemini API Key না দিলে শুধু বিপ বাজবে। Key দিয়ে সেভ করে আবার টেস্ট করো।':'অফলাইন ভয়েস ব্যবহার হচ্ছে');
 setTimeout(()=>{if(!speechSynthesis.getVoices().some(v=>/^bn/i.test(v.lang)))toast($('vs').textContent+' (এই ডিভাইসে বাংলা ভয়েস নেই, তাই শুধু বিপ)');local(t)},400)}
 const msg=b=>b.t=='s'?`এখন ${b.l} পড়ার সময়। অন্য কিছু পড়ে থাকলে ওটা বাদ দিয়ে এখনই ${b.l} শুরু করো।`:b.t=='c'?'কোচিং ক্লাসের সময়। মনোযোগ দিয়ে ক্লাস করো।':b.t=='t'?'বের হওয়ার সময়। '+b.l:b.t=='f'?b.l+'। খেয়ে নাও।':b.t=='z'?'ঘুমানোর সময়। ফোন রেখে ঘুমিয়ে পড়ো।':b.l;
-function netUI(){$('net').textContent=online()?'🟢 অনলাইন':navigator.onLine?'🟡 Key নেই':'🔴 অফলাইন';$('am').textContent=online()?'(Gemini)':'(সেটিংসে Key দাও)'}
+function netUI(){$('net').textContent=(online()?'🟢 অনলাইন':navigator.onLine?'🟡 Key নেই':'🔴 অফলাইন')+(S.wake?' · 🎙':'');$('am').textContent=online()?'(Gemini)':'(সেটিংসে Key দাও)';$('an').textContent=S.name}
 function show(p){document.querySelectorAll('.pg').forEach(e=>e.classList.toggle('on',e.id=='p-'+p));document.querySelectorAll('#nav button').forEach(e=>e.classList.toggle('on',e.dataset.p==p))}
 document.querySelectorAll('#nav button').forEach(e=>e.onclick=()=>show(e.dataset.p));
 function list(){const d=view,t0d=new Date(),ws=new Date(t0d.getFullYear(),t0d.getMonth(),t0d.getDate()-(t0d.getDay()+1)%7);
 $('tb').innerHTML=[6,0,1,2,3,4,5].map(x=>{const dt=new Date(ws.getFullYear(),ws.getMonth(),ws.getDate()+(x+1)%7);return `<button class="dy ${x==d?'on':''}" onclick="view=${x};list()"><small>${SN(x)}</small><b>${bd(dt.getDate())}</b><i>${x==t0d.getDay()?(S.lang=='bn'?'আজ':'Today'):'&nbsp;'}</i></button>`}).join('');
 const isT=d==t0d.getDay(),mi=t0d.getHours()*60+t0d.getMinutes();
 $('ls').innerHTML=PL[d].map(b=>`<div class="it ${isT&&mi>=b.a&&mi<b.b?'cur':''} ${isT&&mi>=b.b?'past':''}" style="--k:${K[b.t][1]}"><span class="tm">${fmt(b.a)} – ${fmt(b.b)}</span><b>${b.l}</b>${b.t=='s'&&isT?`<input type="checkbox" ${done(b.i)?'checked':''} onchange="LS('hsc:'+today()+':${b.i}',this.checked?'1':'0');hs()">`:`<span class="mut">${K[b.t][0]}</span>`}</div>`).join('')}
-function hs(){const n=new Date(),mi=n.getHours()*60+n.getMinutes();$('hs').innerHTML=PL[n.getDay()].filter(b=>b.t=='s').map(b=>`<div class="it ${mi>=b.a&&mi<b.b?'cur':''} ${mi>=b.b?'past':''}" style="--k:var(--s)"><span class="tm">${fmt(b.a)} – ${fmt(b.b)}</span><b>${b.l}</b>${done(b.i)?'✅':''}</div>`).join('')}
+function hs(){const n=new Date(),mi=n.getHours()*60+n.getMinutes();$('hsl').innerHTML=PL[n.getDay()].filter(b=>b.t=='s').map(b=>`<div class="it ${mi>=b.a&&mi<b.b?'cur':''} ${mi>=b.b?'past':''}" style="--k:var(--s)"><span class="tm">${fmt(b.a)} – ${fmt(b.b)}</span><b>${b.l}</b>${done(b.i)?'✅':''}</div>`).join('')}
 function tick(){const n=new Date(),d=n.getDay(),mi=n.getHours()*60+n.getMinutes(),sc=n.getSeconds(),b=blk(d,mi);
 $('hh').setAttribute('transform',`rotate(${(n.getHours()%12+n.getMinutes()/60)*30} 100 100)`);$('mh').setAttribute('transform',`rotate(${(n.getMinutes()+sc/60)*6} 100 100)`);$('sh').setAttribute('transform',`rotate(${sc*6} 100 100)`);
 $('dig').textContent=fmt(mi);$('dt').textContent=DN(d)+', '+bd(n.toLocaleDateString('en-GB'));
 const key=d+'-'+b.a;if(key!=lk){lk=key;t0=Date.now();ack=false;nag=0;say(msg(b))}
 if(mi!=lm){lm=mi;list();hs()}
 const rem=b.b*60-(mi*60+sc),nxt=b.t=='z'?PL[d][0]:blk(d,b.b%1440),tot=(b.b-b.a)*60;
-$('hero').style.setProperty('--k',K[b.t][1]);$('ch').textContent=K[b.t][0];$('nl').textContent=b.l;$('nr').textContent=fmt(b.a<0?1350:b.a)+' – '+fmt(b.b);
+$('p-home').style.setProperty('--k',K[b.t][1]);$('ch').textContent=K[b.t][0];$('nl').textContent=b.l;$('nr').textContent=fmt(b.a<0?1350:b.a)+' – '+fmt(b.b);
 $('cd').textContent=bd(String(Math.floor(rem/60)).padStart(2,'0'))+':'+bd(String(rem%60).padStart(2,'0'));
 $('pb').style.width=Math.min(100,(tot-rem)/tot*100)+'%';$('nx').textContent='পরে: '+(nxt?fmt(nxt.a)+' · '+nxt.l:'');$('ack').style.display=b.t=='s'&&!ack?'':'none';
 if(b.t=='s'&&!ack&&Date.now()-t0>180000+nag*300000){nag++;say(`এখনো ${b.l} শুরু করোনি? তাড়াতাড়ি শুরু করো, না হলে তোমার রেজাল্ট খারাপ হবে।`)}
 if(rem<=300&&rem>298&&warn!=key&&nxt&&['t','c','s'].includes(nxt.t)&&b.t!='z'){warn=key;say(`পাঁচ মিনিট পরে ${nxt.t=='s'?nxt.l+' পড়ার সময়':nxt.l}।`)}}
-function add(t,w){const e=document.createElement('div');e.className='m '+w;e.textContent=t;$('log').append(e);$('log').scrollTop=1e9}
-async function ask(text){if(!text.trim())return;add(text,'u');$('q').value='';
-if(!online()){add('এআই কোচ চালু করতে ⚙ সেটিংসে Gemini API Key দাও এবং ইন্টারনেট চালু রাখো।','a');return}
-const n=new Date(),b=blk(n.getDay(),n.getHours()*60+n.getMinutes()),plan=PL[n.getDay()].map(x=>fmt(x.a)+'-'+fmt(x.b)+' '+x.l).join('; ');
-const sys=`তুমি HSC ২০২৭ পরীক্ষার্থীর (বিজ্ঞান বিভাগ, বাংলাদেশ, সিলেবাস মাত্র ২০% শেষ) স্টাডি কোচ। কঠোর কিন্তু যত্নশীল, সহজ চলিত বাংলায় সংক্ষেপে (১-৩ বাক্য) উত্তর দাও। এখন: ${fmt(n.getHours()*60+n.getMinutes())}, চলমান ব্লক: ${b.l} (${K[b.t][0]}), পড়া শুরু করেছে কি: ${ack?'হ্যাঁ':'না'}। আজকের প্ল্যান: ${plan}। ছাত্র যদি বলে পড়া শুরু করেছে তবে action="ack"; কোনো ব্লকের পড়া শেষ করেছে বললে action="done"; নইলে "none"। পড়ার প্রশ্ন করলে সংক্ষেপে বুঝিয়ে দাও। শুধু JSON দাও: {"reply":"...","action":"none|ack|done"}`;
-try{const j=await gem(S.text,{systemInstruction:{parts:[{text:sys}]},contents:[{role:'user',parts:[{text}]}],generationConfig:{responseMimeType:'application/json'}});
-const o=JSON.parse(j.candidates[0].content.parts.map(p=>p.text||'').join('').replace(/```json|```/g,'').trim());
-if(o.action=='ack'){ack=true;$('ack').style.display='none'}if(o.action=='done'&&b.t=='s'){LS('hsc:'+today()+':'+b.i,'1');list();hs()}
-add(o.reply,'a');say(o.reply,true)}catch(e){add('সমস্যা হয়েছে: '+e.message.slice(0,140)+'\n(সেটিংসে Key ও মডেলের নাম দেখো)','a')}}
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec;
-$('mic').onclick=()=>{if(!SR){add('এই ব্রাউজারে মাইক সাপোর্ট নেই। Chrome বা Edge ব্যবহার করো।','a');return}if(rec){rec.stop();return}
-rec=new SR();rec.lang='bn-BD';rec.onstart=()=>$('mic').classList.add('on');rec.onend=()=>{$('mic').classList.remove('on');rec=null};rec.onerror=e=>add('মাইক সমস্যা: '+e.error,'a');rec.onresult=e=>ask(e.results[0][0].transcript);rec.start()};
+function add(t,w,im){const e=document.createElement('div');e.className='m '+w;if(im){const i=new Image();i.src=im;i.style.cssText='max-width:220px;border-radius:12px;display:block;margin-bottom:6px';e.append(i)}e.append(document.createTextNode(t));$('log').append(e);$('log').scrollTop=1e9;return e}
+async function genc(body){let er;for(const mo of [S.text,'gemini-2.5-flash']){for(const th of [1,0]){try{const b=th?{...body,generationConfig:{...body.generationConfig,thinkingConfig:{thinkingBudget:0}}}:body;return await gem(mo,b)}catch(e){er=e}}}throw er}
+function clr(){img=null;$('pv').style.display='none';$('pv').innerHTML=''}
+async function ask(text){text=(text||'').trim();if(!text&&!img)return;const im=img;add(text||'📷 ছবি','u',im&&'data:'+im.m+';base64,'+im.d);$('q').value='';clr();
+if(!online()){add('এআই চালু করতে ⚙ সেটিংসে Gemini API Key দাও এবং ইন্টারনেট চালু রাখো।','a');return}
+const n=new Date(),mi=n.getHours()*60+n.getMinutes(),b=blk(n.getDay(),mi),plan=PL[n.getDay()].map(x=>fmt(x.a)+'-'+fmt(x.b)+' '+x.l).join('; ');
+const sys=`তুমি "${S.name}", HSC ২০২৭ পরীক্ষার্থীর (বিজ্ঞান বিভাগ, বাংলাদেশ, সিলেবাস মাত্র ২০% শেষ) ব্যক্তিগত এআই স্টাডি সহকারী ও এজেন্ট। সবসময় সহজ চলিত বাংলায় উত্তর দাও। সালাম বা হাই বললে আন্তরিকভাবে ছোট উত্তর দাও (যেমন "হ্যাঁ বলো, শুনছি!")। কথোপকথন ও রুটিনের প্রশ্নে ১-৩ বাক্যে ছোট উত্তর দাও। পড়ার প্রশ্ন বা ছবির সমস্যা (অঙ্ক, পদার্থ, রসায়ন, জীববিজ্ঞান ইত্যাদি) হলে ধাপে ধাপে সঠিক সমাধান ও শেষে উত্তর দাও; গাণিতিক চিহ্ন সাধারণ টেক্সটে লেখো। এখন সময়: ${fmt(mi)}, চলমান ব্লক: ${b.l} (${K[b.t][0]}), ছাত্র পড়া শুরু করেছে কি: ${ack?'হ্যাঁ':'না'}। আজকের প্ল্যান: ${plan}। কাজ করার জন্য উত্তরের একদম শেষে দরকারমতো মার্কার যোগ করো: ছাত্র পড়া শুরু করেছে বললে [[ack]]; ব্লক শেষ করেছে বললে [[done]]; কোনো পেজ খুলতে বললে [[page:home]] বা [[page:tasks]] বা [[page:set]]। মার্কার ছাড়া অন্য কিছু ব্র্যাকেটে লিখো না।`;
+const w=add('…','a');
+try{const parts=[];if(im)parts.push({inlineData:{mimeType:im.m,data:im.d}});parts.push({text:text||'এই ছবির প্রশ্নটা ধাপে ধাপে সমাধান করো।'});
+const j=await genc({systemInstruction:{parts:[{text:sys}]},contents:[...hist,{role:'user',parts}],generationConfig:{temperature:.7}});
+let r=j.candidates[0].content.parts.map(p=>p.text||'').join('');const acts=[...r.matchAll(/\[\[(\w+)(?::(\w+))?\]\]/g)];r=r.replace(/\[\[[^\]]*\]\]/g,'').trim()||'ঠিক আছে।';
+acts.forEach(a=>{if(a[1]=='ack'){ack=true;$('ack').style.display='none'}if(a[1]=='done'&&b.t=='s'){LS('hsc:'+today()+':'+b.i,'1');list();hs()}if(a[1]=='page'&&['home','tasks','set','chat'].includes(a[2]))show(a[2])});
+w.textContent=r;hist.push({role:'user',parts:[{text:text||'(ছবি)'}]},{role:'model',parts:[{text:r}]});hist=hist.slice(-12);
+say(r.length<280?r:'সমাধান লিখে দিয়েছি, দেখে নাও।',true)}catch(e){w.textContent='সমস্যা হয়েছে: '+e.message.slice(0,170)+'\n(সেটিংসে Key ও মডেলের নাম দেখো)'}}
+$('att').onclick=()=>$('fl').click();
+$('fl').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const sc=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*sc;c.height=im.height*sc;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const u=c.toDataURL('image/jpeg',.85);img={m:'image/jpeg',d:u.split(',')[1]};$('pv').innerHTML=`<img src="${u}"><button onclick="clr()">✕</button>`;$('pv').style.display='flex'};im.src=URL.createObjectURL(f);e.target.value=''};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+$('mic').onclick=()=>{if(!SR){add('এই ব্রাউজারে মাইক সাপোর্ট নেই। Chrome বা Edge ব্যবহার করো।','a');return}
+if(S.wake){wl=true;clearTimeout(wt);wt=setTimeout(()=>wl=false,12000);$('mic').classList.add('on');setTimeout(()=>$('mic').classList.remove('on'),4000);return}
+if(rec){rec.stop();return}rec=new SR();rec.lang='bn-BD';rec.onstart=()=>$('mic').classList.add('on');rec.onend=()=>{$('mic').classList.remove('on');rec=null};rec.onerror=e=>add('মাইক সমস্যা: '+e.error,'a');rec.onresult=e=>ask(e.results[0][0].transcript);rec.start()};
+function hv(t){t=t.trim();if(!t)return;if(wl){wl=false;clearTimeout(wt);show('chat');ask(t);return}
+const l=t.toLowerCase(),ns=[S.name,'সাথী','সাথি','sathi','saathi'].map(x=>x.toLowerCase());const hit=ns.find(x=>l.includes(x));if(!hit)return;
+const rest=t.slice(l.indexOf(hit)+hit.length).replace(/^[\s,।.!?]+/,'');
+if(rest.length>3){show('chat');ask(rest)}else{wl=true;say('হ্যাঁ বলো, শুনছি।',true);clearTimeout(wt);wt=setTimeout(()=>wl=false,12000)}}
+function wakeStop(){try{wk&&(wk.onend=null,wk.stop())}catch(e){}wk=null}
+function wakeStart(){if(!SR){add('এই ব্রাউজারে ভয়েস রিকগনিশন নেই। Chrome বা Edge ব্যবহার করো।','a');return}wakeStop();
+wk=new SR();wk.lang='bn-BD';wk.continuous=true;wk.interimResults=false;
+wk.onresult=e=>{if(Date.now()<mute)return;hv(e.results[e.results.length-1][0].transcript)};
+wk.onerror=e=>{if(e.error=='not-allowed'||e.error=='service-not-allowed'){S.wake=false;LS('g:wake','0');wakeStop();netUI();add('মাইকের অনুমতি দাও, তারপর সেটিংসে সবসময় শুনবে আবার চালু করো।','a')}};
+wk.onend=()=>{if(S.wake)setTimeout(()=>{try{wk.start()}catch(x){}},500)};try{wk.start()}catch(e){}}
 $('send').onclick=()=>ask($('q').value);$('q').onkeydown=e=>{if(e.key=='Enter')ask($('q').value)};
-$('ack').onclick=()=>{ack=true;$('ack').style.display='none'};
+$('ack').onclick=()=>{ack=true;$('ack').style.display='none'};$('sb').onclick=()=>{hs();sd.showModal()};
 $('test').onclick=()=>say('এখন পদার্থ পড়ার সময়। তাড়াতাড়ি শুরু করো, না হলে তোমার রেজাল্ট খারাপ হবে।',true);
-function fill(){$('k1').value=S.key;$('k2').value=S.text;$('k3').value=S.tts;$('k4').checked=S.aiv;$('k5').value=S.lang;$('k6').checked=S.vo}
-$('sv').onclick=()=>{S.key=$('k1').value.trim();S.text=$('k2').value.trim()||S.text;S.tts=$('k3').value.trim()||S.tts;S.aiv=$('k4').checked;S.lang=$('k5').value;S.vo=V=$('k6').checked;
-LS('g:key',S.key);LS('g:text',S.text);LS('g:tts',S.tts);LS('g:aiv',S.aiv?'1':'0');LS('g:lang',S.lang);LS('g:vo',S.vo?'1':'0');netUI();dial();lm=-1;toast('✔ সেভ হয়েছে')};
+function fill(){$('k1').value=S.key;$('k2').value=S.text;$('k3').value=S.tts;$('k4').checked=S.aiv;$('k5').value=S.lang;$('k6').checked=S.vo;$('k7').value=S.name;$('k8').checked=S.wake}
+$('sv').onclick=()=>{S.key=$('k1').value.trim();S.text=$('k2').value.trim()||S.text;S.tts=$('k3').value.trim()||S.tts;S.aiv=$('k4').checked;S.lang=$('k5').value;S.vo=V=$('k6').checked;S.name=$('k7').value.trim()||'সাথী';const w=$('k8').checked;
+LS('g:key',S.key);LS('g:text',S.text);LS('g:tts',S.tts);LS('g:aiv',S.aiv?'1':'0');LS('g:lang',S.lang);LS('g:vo',S.vo?'1':'0');LS('g:name',S.name);LS('g:wake',w?'1':'0');
+if(w&&!S.wake){S.wake=true;wakeStart()}else if(!w){S.wake=false;wakeStop()}netUI();dial();lm=-1;toast('✔ সেভ হয়েছে')};
 let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('ins').style.display='inline-block'});$('ins').onclick=()=>dp&&dp.prompt();
 addEventListener('online',netUI);addEventListener('offline',netUI);
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 try{speechSynthesis.getVoices()}catch(e){}
-add('আসসালামু আলাইকুম! আমি তোমার স্টাডি কোচ। বলতে পারো: "আমি পড়া শুরু করেছি", "এই ব্লক শেষ", "আমার পরের ক্লাস কখন?"','a');
-fill();netUI();dial();tick();setInterval(tick,1000);
+fill();netUI();add(`আসসালামু আলাইকুম! আমি ${S.name}, তোমার স্টাডি সহকারী। লিখো, বলো, বা ছবি দিয়ে যেকোনো পড়ার সমস্যা জিজ্ঞেস করো।`,'a');
+dial();tick();setInterval(tick,1000);if(S.wake)wakeStart();
 </script></body></html>
