@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="bn"><head><meta charset="utf-8">
-<title>HSC ২০২৭ স্টাডি কোচ</title>
+<title>HSC 2027 Study Patnar</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#060914"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
@@ -58,13 +58,13 @@ input::placeholder{color:#b3bad4;opacity:1}
 .dy small{color:var(--mut);font-size:13.5px}.dy b{font-size:20px;line-height:1.2}.dy i{font-style:normal;font-size:12px;color:#8affc8}
 .dy.on{background:linear-gradient(160deg,#6366f1,#a855f7);border-color:transparent;box-shadow:0 8px 26px #7c3aed66}.dy.on small,.dy.on i{color:#fff}
 .fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:4px 18px;align-content:start}.fm h2{grid-column:1/-1;margin:0}.fm label{display:block;margin:10px 0 4px;font-size:15.5px;color:#f1f3fc;font-weight:600}.fm .cb{display:flex;gap:8px;align-items:center;color:var(--tx)}.fm .cb input{width:20px;height:20px}.fm .wd{grid-column:1/-1}
-a{color:#c4c8ff}body{font-size:16px}.g1{display:block}.fm h3{font-size:17px}#up{cursor:pointer;font:inherit;font-weight:600;font-size:13px;color:#fff}#up.old{background:#ff9a52;border-color:#ff9a52;color:#1a1020;font-weight:700;animation:gw 1.6s infinite}#up.new,#up.done{border-color:#3ddc97;color:#8affc8}@keyframes gw{0%{box-shadow:0 0 0 0 #ff9a5299}100%{box-shadow:0 0 0 12px #ff9a5200}}
+a{color:#c4c8ff}body{font-size:16px}.g1{display:block}.fm h3{font-size:17px}.upb{display:flex;align-items:center;gap:6px;height:40px;min-width:40px;justify-content:center;padding:0 11px;border-radius:99px;background:var(--g);border:1px solid var(--gb);color:#fff;font:inherit;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap}.upb .ui{font-size:21px;line-height:1;display:inline-block}.upb .ul:empty{display:none}.upb.spin .ui{animation:rot .8s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}.upb.old{background:#ff9a52;border-color:#ff9a52;color:#1a1020;font-weight:700;animation:gw 1.6s infinite}.upb.new,.upb.done{border-color:#3ddc97;color:#8affc8}@keyframes gw{0%{box-shadow:0 0 0 0 #ff9a5299}100%{box-shadow:0 0 0 12px #ff9a5200}}
 dialog{background:#141a30;color:var(--tx);border:1px solid var(--gb);border-radius:22px;padding:20px;width:min(520px,94vw);max-height:84dvh}dialog::backdrop{background:#000a}
 </style></head><body>
 <div class="app">
 <header class="top"><div class="logo">🎓</div><div><h1 data-t="title">HSC ২০২৭ স্টাডি কোচ</h1><small id="dt"></small></div><div class="sp"></div>
 <nav class="nav" id="nav"><button data-p="home" class="on"><span>🏠</span><em data-t="n_home">হোম</em></button><button data-p="chat"><span>🤖</span><em data-t="n_chat">এআই চ্যাট</em></button><button data-p="tasks"><span>📋</span><em data-t="n_tasks">ডেইলি টাস্ক</em></button><button data-p="set"><span>⚙</span><em data-t="n_set">সেটিংস</em></button></nav>
-<div class="sp"></div><button class="pill" id="up"></button><span class="pill" id="net"></span><button class="b g" id="ins" style="display:none;padding:7px 12px">⬇ ইনস্টল</button></header>
+<button class="upb" id="up"></button><div class="sp"></div><span class="pill" id="net"></span><button class="b g" id="ins" style="display:none;padding:7px 12px">⬇ ইনস্টল</button></header>
 <main>
 <section class="pg on" id="p-home">
 <div class="gl cl"><svg class="clock" viewBox="0 0 200 200"><defs><radialGradient id="fc" cx="50%" cy="35%"><stop offset="0" stop-color="#1c1c20"/><stop offset="1" stop-color="#000"/></radialGradient></defs><circle cx="100" cy="100" r="99" fill="#34343a"/><circle cx="100" cy="100" r="96" fill="url(#fc)"/><g id="tk"></g><line id="hh" x1="100" y1="106" x2="100" y2="54" stroke="#fff" stroke-width="6.5" stroke-linecap="round"/><line id="mh" x1="100" y1="106" x2="100" y2="28" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><g id="sh"><line x1="100" y1="120" x2="100" y2="22" stroke="#ff9f0a" stroke-width="1.8" stroke-linecap="round"/></g><circle cx="100" cy="100" r="5.5" fill="#ff9f0a"/><circle cx="100" cy="100" r="2" fill="#000"/></svg><div id="dig"></div></div>
@@ -90,10 +90,11 @@ dialog{background:#141a30;color:var(--tx);border:1px solid var(--gb);border-radi
 <dialog id="sd"><h2 style="margin:0 0 12px" data-t="dlg">📚 আজ কোন বিষয় কখন</h2><div id="hsl"></div><div class="row"><button class="b g" onclick="sd.close()" data-t="close">বন্ধ করো</button></div></dialog>
 <div id="hd" style="position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#000c;border:1px solid var(--gb);padding:8px 16px;border-radius:99px;display:none;z-index:9;font-size:14px;max-width:90vw"></div>
 <script>
-const APP_VER=10;
+const APP_VER=11;
 const $=i=>document.getElementById(i),m=s=>{const[a,b]=s.split(':');return a*60+ +b};
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
 const S={key:LS('g:key')||'',text:LS('g:text')||'gemini-flash-latest',tts:LS('g:tts')||'gemini-3.8-flash-lite-tts',aiv:LS('g:aiv')!='0',lang:LS('g:lang')||'bn',vo:LS('g:vo')!='0',name:LS('g:name')||'সাথী',wake:LS('g:wake')!='0',sci:+(LS('g:sci')||20),voice:LS('g:voice')||'Leda',loc:LS('g:loc')=='1'};
+const spk=x=>x.replace(/১ম/g,'প্রথম').replace(/২য়/g,'দ্বিতীয়');
 const bd=s=>S.lang=='bn'?String(s).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]):String(s);
 const fmt=x=>{x%=1440;const h=Math.floor(x/60),n=x%60,t=bd(((h+11)%12+1)+':'+String(n).padStart(2,'0'));if(S.lang=='en')return t+' '+(h<12?'AM':'PM');return(h<12?'সকাল':h<15?'দুপুর':h<18?'বিকাল':h<20?'সন্ধ্যা':'রাত')+' '+t};
 const K={s:['পড়া','var(--s)'],c:['কোচিং','var(--c)'],t:['যাতায়াত','var(--t)'],f:['খাওয়া','var(--f)'],r:['বিশ্রাম','var(--r)'],o:['রুটিন','var(--o)'],z:['ঘুম','var(--z)'],p:['নামাজ','#f5c451']};
@@ -192,19 +193,24 @@ function gapDlg(){const g=gaps();$('gh').textContent=T2('⚠ গ্যাপ —
 $('gl').innerHTML=g.length?g.map((x,i)=>`<div class="it" style="--k:var(--c)"><span class="tm">${DN(x.w)} · ${bd(x.ds.slice(5).split('-').reverse().join('/'))}</span><b>${TL(x.l)}</b><button class="b g" style="padding:6px 12px" onclick="gapOk(${i})">✔</button></div>`).join(''):T2('কোনো গ্যাপ নেই। দারুণ! 🎉','No gaps. Great job! 🎉');if(!$('gd').open)$('gd').showModal()}
 function gapOk(i){const x=gaps()[i];if(!x)return;x.bs.forEach(b=>LS('hsc:'+x.ds+':'+b.i,'1'));gapUI();hs();list();gapDlg()}
 $('gp').onclick=gapDlg;
-let upS='chk',newV=APP_VER;
-function upTxt(){return upS=='old'?T2('⬆ আপডেট আছে · পুরোনো ভার্সন','⬆ Update available · Old version'):upS=='busy'?T2('⏳ আপডেট হচ্ছে…','⏳ Updating…'):upS=='done'?T2('✅ আপডেট সম্পন্ন','✅ Update completed'):upS=='new'?T2('✔ নতুন ভার্সন','✔ New version')+' · v'+APP_VER:'v'+APP_VER}
-function renderUp(){const e=$('up');if(!e)return;e.className='pill '+upS;e.textContent=upTxt()}
+let upS='chk',newV=APP_VER,upSp=false,upTmp='',upT;
+function upTxt(){return upS=='old'?T2('⬆ আপডেট আছে · পুরোনো ভার্সন','⬆ Update available · Old version'):upS=='busy'?T2('⏳ আপডেট হচ্ছে…','⏳ Updating…'):upS=='done'?T2('✅ আপডেট সম্পন্ন','✅ Update completed'):upS=='new'?T2('✔ আপডেটেড','✔ Up to date')+' · v'+APP_VER:'v'+APP_VER}
+function renderUp(){const e=$('up');if(!e)return;e.className='upb '+upS+(upSp?' spin':'');const lb=upS=='old'?T2('আপডেট আছে','Update available'):upS=='busy'?T2('আপডেট হচ্ছে…','Updating…'):upTmp;e.innerHTML='<span class="ui">⟳</span><span class="ul">'+lb+'</span>';e.title=upTxt()}
+function upMsg(x,ms){upTmp=x;renderUp();clearTimeout(upT);upT=setTimeout(()=>{upTmp='';renderUp()},ms||5000)}
 function setUp(x){upS=x;renderUp();renderExtra()}
-async function chkUp(man){if(!navigator.onLine){if(man)toast(T2('ইন্টারনেট নেই, আপডেট চেক করা গেল না','Offline: cannot check for updates'));return}
-try{const t=await(await fetch('index.html?c='+Date.now(),{cache:'no-store'})).text(),q=/const APP_VER=(\d+)/.exec(t);if(!q)return;newV=+q[1];if(upS!='done'&&upS!='busy')setUp(newV>APP_VER?'old':'new');if(man)toast(newV>APP_VER?T2('আপডেট পাওয়া গেছে, উপরের কমলা বাটনে চাপো','Update found: tap the orange button on top'):T2('তুমি নতুন ভার্সনেই আছো','You are on the latest version'))}catch(e){}}
-async function doUp(){setUp('busy');try{for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister();for(const k of await caches.keys())await caches.delete(k)}catch(e){}LS('g:upd','1');location.replace(location.pathname+'?u='+Date.now())}
+async function chkUp(man){if(man){upSp=true;renderUp()}const t0=Date.now();let res=null,err='';
+if(!navigator.onLine)err='off';else try{const t=await(await fetch('index.html?c='+Date.now(),{cache:'no-store'})).text(),q=/const APP_VER=(\d+)/.exec(t);if(q)res=+q[1];else err='x'}catch(e){err='x'}
+if(man){const w=900-(Date.now()-t0);if(w>0)await new Promise(r=>setTimeout(r,w));upSp=false}
+if(res!==null){newV=res;if(upS!='done'&&upS!='busy')upS=res>APP_VER?'old':'new'}
+renderUp();renderExtra();
+if(man){if(err)upMsg(err=='off'?T2('ইন্টারনেট নেই','Offline'):T2('চেক করা যায়নি','Could not check'));else if(res>APP_VER)heard(T2('নতুন ভার্সন পাওয়া গেছে। কমলা আইকনে চাপলে আপডেট হবে।','New version found. Tap the orange icon to update.'),'🔄');else{upMsg(T2('✔ আপডেটেড · নতুন কিছু নেই','✔ Up to date · nothing new'));heard(T2('নতুন কিছু আসেনি। কোড এইমাত্র Commit করে থাকলে GitHub-এ পৌঁছাতে ১-২ মিনিট লাগে, একটু পরে আবার চাপো।','Nothing new yet. If you just committed, GitHub needs 1-2 minutes; tap again shortly.'),'🔄')}}}
+async function doUp(){upSp=true;setUp('busy');try{for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister();for(const k of await caches.keys())await caches.delete(k)}catch(e){}LS('g:upd','1');location.replace(location.pathname+'?u='+Date.now())}
 function verHtml(){return `<h3 style="margin:14px 0 4px">🔄 ${T2('অ্যাপ ভার্সন','App version')}</h3><div class="mut">${T2('এখনকার ভার্সন','Current version')}: v${APP_VER} · ${upTxt()}</div><div class="row" style="justify-content:flex-start"><button class="b g" onclick="chkUp(true)">${T2('আপডেট চেক করো','Check for updates')}</button>${upS=='old'?`<button class="b" onclick="doUp()">${T2('এখনই আপডেট করো','Update now')}</button>`:''}</div>`}
-function upInit(){$('up').onclick=()=>upS=='old'?doUp():chkUp(true);if(LS('g:upd')){LS('g:upd','');upS='done';try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(()=>setUp('new'),6000)}renderUp();chkUp();setInterval(chkUp,1800000);addEventListener('visibilitychange',()=>{if(!document.hidden)chkUp()})}
+function upInit(){$('up').onclick=()=>upS=='old'?doUp():chkUp(true);if(LS('g:upd')){LS('g:upd','');upS='done';upTmp=T2('✅ আপডেটেড','✅ Updated');try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(()=>{upTmp='';setUp('new')},6000)}renderUp();chkUp();setInterval(chkUp,1800000);addEventListener('visibilitychange',()=>{if(!document.hidden)chkUp()})}
 const toast=t=>{$('vs').textContent=t};
-async function say(t,force){if(!V&&!force)return;mute=Date.now()+Math.min(12000,3000+t.length*90);beep();heard(t,'🔔');
-if(online()&&S.aiv){for(let i=0;i<2;i++){try{await gtts(t);toast(T2('🔊 Gemini ভয়েস চলছে','🔊 Gemini voice'));return}catch(e){toast('⚠ Gemini: '+e.message.slice(0,140))}}}
-if(S.loc||!S.aiv){setTimeout(()=>local(t),400);return}
+async function say(t,force){if(!V&&!force)return;mute=Date.now()+Math.min(12000,3000+t.length*90);beep();heard(t,'🔔');const tt=S.lang=='bn'?spk(t):t;
+if(online()&&S.aiv){for(let i=0;i<2;i++){try{await gtts(tt);toast(T2('🔊 Gemini ভয়েস চলছে','🔊 Gemini voice'));return}catch(e){toast('⚠ Gemini: '+e.message.slice(0,140))}}}
+if(S.loc||!S.aiv){setTimeout(()=>local(tt),400);return}
 mute=Date.now()+800;toast(T2('🔇 Gemini ভয়েস পাওয়া যায়নি। এক কণ্ঠ রাখতে ব্রাউজারের ভয়েস বন্ধ আছে।','🔇 Gemini voice unavailable. Browser voice is off to keep a single voice.'))}
 const msg=b=>b.t=='p'?T2('নামাজের সময় হয়েছে। '+b.l,'Prayer time. '+TL(b.l)):S.lang=='en'?(b.t=='s'?`Time to study ${TL(b.l)}. If you're studying something else, switch to ${TL(b.l)} right now.`:b.t=='c'?'Coaching time: '+TL(b.l)+'. Stay focused.':b.t=='t'?'Time to leave. '+TL(b.l):b.t=='f'?TL(b.l)+'. Go eat.':b.t=='z'?'Bedtime. Put the phone away and sleep.':TL(b.l)):(b.t=='s'?`এখন ${b.l} পড়ার সময়। অন্য কিছু পড়ে থাকলে ওটা বাদ দিয়ে এখনই ${b.l} শুরু করো।`:b.t=='c'?'কোচিং ক্লাসের সময়, '+b.l+'। মনোযোগ দিয়ে ক্লাস করো।':b.t=='t'?'বের হওয়ার সময়। '+b.l:b.t=='f'?b.l+'। খেয়ে নাও।':b.t=='z'?'ঘুমানোর সময়। ফোন রেখে ঘুমিয়ে পড়ো।':b.l);
 function netUI(){$('net').textContent=(online()?T2('🟢 অনলাইন','🟢 Online'):navigator.onLine?T2('🟡 Key নেই','🟡 No key'):T2('🔴 অফলাইন','🔴 Offline'))+(S.wake?(wkOn?' · 🎙':' · 🎙✖'):'');$('am').textContent=online()?'(Gemini)':T2('(সেটিংসে Key দাও)','(add key in Settings)');$('an').textContent=S.name}
