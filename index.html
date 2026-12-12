@@ -17,7 +17,7 @@ body{color:var(--tx);font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,s
 .pill{font-size:12px;padding:4px 11px;border-radius:99px;background:var(--g);border:1px solid var(--gb);white-space:nowrap}
 .nav{display:flex;gap:4px;padding:5px;border-radius:20px;background:rgba(12,16,36,.8);border:1px solid var(--gb);flex:0 1 560px}
 .nav button{flex:1;font:inherit;font-size:13.5px;font-weight:600;color:var(--mut);background:transparent;border:0;border-radius:15px;padding:7px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;transition:.2s}
-.nav button span{font-size:17px;line-height:1.2}.nav button.on{color:#fff;background:linear-gradient(135deg,#6366f1,#8b5cf6);box-shadow:0 6px 18px #6366f177}
+.nav em{font-style:normal}.nav button span{font-size:17px;line-height:1.2}.nav button.on{color:#fff;background:linear-gradient(135deg,#6366f1,#8b5cf6);box-shadow:0 6px 18px #6366f177}
 @media(max-width:760px){.nav{order:3;flex:1 1 100%}.sp{display:none}.top{justify-content:space-between}}
 main{flex:1;min-height:0;padding:0 14px 14px}
 .pg{display:none;height:100%;min-height:0}.pg.on{display:flex;flex-direction:column;gap:12px;animation:fi .3s}@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
@@ -58,37 +58,35 @@ a{color:#9aa0ff}
 dialog{background:#141a30;color:var(--tx);border:1px solid var(--gb);border-radius:22px;padding:20px;width:min(520px,94vw);max-height:84dvh}dialog::backdrop{background:#000a}
 </style></head><body>
 <div class="app">
-<header class="top"><div class="logo">🎓</div><div><h1>HSC ২০২৭ স্টাডি কোচ</h1><small id="dt"></small></div><div class="sp"></div>
-<nav class="nav" id="nav"><button data-p="home" class="on"><span>🏠</span>হোম</button><button data-p="chat"><span>🤖</span>এআই চ্যাট</button><button data-p="tasks"><span>📋</span>ডেইলি টাস্ক</button><button data-p="set"><span>⚙</span>সেটিংস</button></nav>
+<header class="top"><div class="logo">🎓</div><div><h1 data-t="title">HSC ২০২৭ স্টাডি কোচ</h1><small id="dt"></small></div><div class="sp"></div>
+<nav class="nav" id="nav"><button data-p="home" class="on"><span>🏠</span><em data-t="n_home">হোম</em></button><button data-p="chat"><span>🤖</span><em data-t="n_chat">এআই চ্যাট</em></button><button data-p="tasks"><span>📋</span><em data-t="n_tasks">ডেইলি টাস্ক</em></button><button data-p="set"><span>⚙</span><em data-t="n_set">সেটিংস</em></button></nav>
 <div class="sp"></div><span class="pill" id="net"></span><button class="b g" id="ins" style="display:none;padding:7px 12px">⬇ ইনস্টল</button></header>
 <main>
 <section class="pg on" id="p-home">
-<div class="gl cl"><svg class="clock" viewBox="0 0 200 200"><defs><radialGradient id="fc" cx="50%" cy="40%"><stop offset="0" stop-color="#1c2347"/><stop offset="1" stop-color="#0a0e22"/></radialGradient></defs>
-<circle cx="100" cy="100" r="98" fill="url(#fc)" stroke="var(--k)" stroke-width="2.5"/><g id="tk"></g>
-<line id="hh" x1="100" y1="100" x2="100" y2="56" stroke="#fff" stroke-width="5" stroke-linecap="round"/><line id="mh" x1="100" y1="100" x2="100" y2="34" stroke="#cfd3ff" stroke-width="3.2" stroke-linecap="round"/><line id="sh" x1="100" y1="112" x2="100" y2="26" stroke="var(--k)" stroke-width="1.6" stroke-linecap="round"/><circle cx="100" cy="100" r="5" fill="var(--k)"/></svg><div id="dig"></div></div>
+<div class="gl cl"><svg class="clock" viewBox="0 0 200 200"><defs><radialGradient id="fc" cx="50%" cy="35%"><stop offset="0" stop-color="#1c1c20"/><stop offset="1" stop-color="#000"/></radialGradient></defs><circle cx="100" cy="100" r="99" fill="#34343a"/><circle cx="100" cy="100" r="96" fill="url(#fc)"/><g id="tk"></g><line id="hh" x1="100" y1="106" x2="100" y2="54" stroke="#fff" stroke-width="6.5" stroke-linecap="round"/><line id="mh" x1="100" y1="106" x2="100" y2="28" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><g id="sh"><line x1="100" y1="120" x2="100" y2="22" stroke="#ff9f0a" stroke-width="1.8" stroke-linecap="round"/></g><circle cx="100" cy="100" r="5.5" fill="#ff9f0a"/><circle cx="100" cy="100" r="2" fill="#000"/></svg><div id="dig"></div></div>
 <div class="gl hero"><span class="chip" id="ch"></span><div id="nl"></div><div class="mut" id="nr"></div><div id="cd"></div>
 <div class="bar"><i id="pb"></i></div><div class="nx" id="nx"></div>
-<div class="row"><button class="b" id="ack" style="display:none">✋ পড়া শুরু করেছি</button><button class="b g" id="sb">📚 আজকের বিষয়</button></div></div>
+<div class="row"><button class="b" id="ack" style="display:none" data-t="ack">✋ পড়া শুরু করেছি</button><button class="b g" id="sb" data-t="subj">📚 আজকের বিষয়</button></div></div>
 </section>
 <section class="pg" id="p-chat"><div class="gl chat"><h2>🤖 <span id="an"></span> <span class="mut" id="am"></span></h2><div id="log"></div><div id="pv"></div>
-<div class="ib"><button class="rb at" id="att" title="ছবি দাও">📎</button><input type="file" id="fl" accept="image/*" hidden><button class="rb mic" id="mic">🎤</button><input type="text" id="q" placeholder="লিখো, মাইকে বলো বা ছবি দাও…"><button class="b" id="send">পাঠাও</button></div></div></section>
+<div class="ib"><button class="rb at" id="att" title="ছবি দাও">📎</button><input type="file" id="fl" accept="image/*" hidden><button class="rb mic" id="mic">🎤</button><input type="text" id="q" data-ph="ph"><button class="b" id="send">পাঠাও</button></div></div></section>
 <section class="pg" id="p-tasks"><div class="days" id="tb"></div><div class="gl scr"><div id="ls" class="g2"></div></div></section>
-<section class="pg" id="p-set"><div class="gl scr fm"><h2>⚙ সেটিংস</h2>
-<div><label>Gemini API Key (<a href="https://aistudio.google.com/apikey" target="_blank">ফ্রিতে নাও</a>)</label><input type="password" id="k1" placeholder="AIza…"></div>
-<div><label>ভাষা (সময় ও সংখ্যা)</label><select id="k5"><option value="bn">বাংলা</option><option value="en">English</option></select></div>
-<div><label>এআই সহকারীর নাম (ডাকলে সাড়া দেবে)</label><input type="text" id="k7"></div>
-<div><label>টেক্সট মডেল</label><input type="text" id="k2"></div>
-<div><label>ভয়েস মডেল</label><input type="text" id="k3"></div>
-<div><label class="cb"><input type="checkbox" id="k8"> 🎙 সবসময় শুনবে ("হেই সাথী" বললে সাড়া দেবে)</label><label class="cb"><input type="checkbox" id="k4"> রিমাইন্ডারেও Gemini ভয়েস (অনলাইনে)</label><label class="cb"><input type="checkbox" id="k6"> রিমাইন্ডার ভয়েস চালু</label></div>
-<div class="wd row" style="justify-content:flex-start"><button class="b" id="sv">💾 সেভ</button><button class="b g" id="test">🔈 ভয়েস টেস্ট</button></div>
+<section class="pg" id="p-set"><div class="gl scr fm"><h2 data-t="t_set">⚙ সেটিংস</h2>
+<div><label data-t="l_key"></label><input type="password" id="k1" placeholder="AIza…"></div>
+<div><label data-t="l_lang"></label><select id="k5"><option value="bn">বাংলা</option><option value="en">English</option></select></div>
+<div><label data-t="l_name"></label><input type="text" id="k7"></div>
+<div><label data-t="l_tm"></label><input type="text" id="k2"></div>
+<div><label data-t="l_vm"></label><input type="text" id="k3"></div><div><label data-t="l_voice"></label><select id="k9"><option>Leda</option><option>Zephyr</option><option>Aoede</option><option>Kore</option></select></div>
+<div><label class="cb"><input type="checkbox" id="k8"> <span data-t="c_wake"></span></label><label class="cb"><input type="checkbox" id="k4"> <span data-t="c_aiv"></span></label><label class="cb"><input type="checkbox" id="k6"> <span data-t="c_vo"></span></label></div>
+<div class="wd row" style="justify-content:flex-start"><button class="b" id="sv" data-t="sv">💾 সেভ</button><button class="b g" id="test" data-t="test">🔈 ভয়েস টেস্ট</button></div>
 <p class="mut wd" id="vs"></p>
-<div class="wd mut"><b>🚀 স্টার্টআপে চালু করতে:</b> অ্যাপ ইনস্টল করা থাকলে Chrome-এ chrome://apps (Edge-এ edge://apps) খুলে অ্যাপে রাইট-ক্লিক করো, তারপর সাইন-ইনের সময় চালু হওয়ার অপশনটা (Start app when you sign in) অন করো। না পেলে Win+R চেপে shell:startup লিখে Enter দাও, ওই ফোল্ডারে অ্যাপের শর্টকাট কপি করো। ওয়েব অ্যাপ নিজে স্টার্টআপে যোগ হতে পারে না, তাই এটা একবার নিজে করতে হয়। মাইক সবসময় শুনতে অ্যাপটা খোলা থাকতে হয়।<br>Key শুধু তোমার ডিভাইসেই থাকে।</div></div></section>
+<div class="wd mut" data-t="st"></div></div></section>
 </main></div>
-<dialog id="sd"><h2 style="margin:0 0 12px">📚 আজ কোন বিষয় কখন</h2><div id="hsl"></div><div class="row"><button class="b g" onclick="sd.close()">বন্ধ করো</button></div></dialog>
+<dialog id="sd"><h2 style="margin:0 0 12px" data-t="dlg">📚 আজ কোন বিষয় কখন</h2><div id="hsl"></div><div class="row"><button class="b g" onclick="sd.close()" data-t="close">বন্ধ করো</button></div></dialog>
 <script>
 const $=i=>document.getElementById(i),m=s=>{const[a,b]=s.split(':');return a*60+ +b};
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
-const S={key:LS('g:key')||'',text:LS('g:text')||'gemini-flash-latest',tts:LS('g:tts')||'gemini-3.8-flash-lite-tts',aiv:LS('g:aiv')!='0',lang:LS('g:lang')||'bn',vo:LS('g:vo')!='0',name:LS('g:name')||'সাথী',wake:LS('g:wake')=='1'};
+const S={key:LS('g:key')||'',text:LS('g:text')||'gemini-flash-latest',tts:LS('g:tts')||'gemini-3.8-flash-lite-tts',aiv:LS('g:aiv')!='0',lang:LS('g:lang')||'bn',vo:LS('g:vo')!='0',name:LS('g:name')||'সাথী',wake:LS('g:wake')=='1',voice:LS('g:voice')||'Leda'};
 const bd=s=>S.lang=='bn'?String(s).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]):String(s);
 const fmt=x=>{x%=1440;const h=Math.floor(x/60),n=x%60,t=bd(((h+11)%12+1)+':'+String(n).padStart(2,'0'));if(S.lang=='en')return t+' '+(h<12?'AM':'PM');return(h<12?'সকাল':h<15?'দুপুর':h<18?'বিকাল':h<20?'সন্ধ্যা':'রাত')+' '+t};
 const K={s:['পড়া','var(--s)'],c:['কোচিং','var(--c)'],t:['যাতায়াত','var(--t)'],f:['খাওয়া','var(--f)'],r:['বিশ্রাম','var(--r)'],o:['রুটিন','var(--o)'],z:['ঘুম','var(--z)']};
@@ -106,55 +104,60 @@ const blk=(d,x)=>PL[d].find(b=>x>=b.a&&x<b.b)||{a:x<330?-90:1350,b:x<330?330:177
 const today=()=>new Date().toLocaleDateString('en-CA'),done=i=>LS('hsc:'+today()+':'+i)=='1';
 let V=S.vo,view=new Date().getDay(),lk='',lm=-1,t0=0,ack=false,nag=0,warn='',ctx,cur,mute=0,hist=[],img=null,wl=false,wt,wk,rec;
 const online=()=>navigator.onLine&&!!S.key,sd=$('sd');
-function dial(){let h='';for(let i=0;i<60;i++){const a=i*6*Math.PI/180,r1=i%5?90:83,r2=94;h+=`<line x1="${100+r1*Math.sin(a)}" y1="${100-r1*Math.cos(a)}" x2="${100+r2*Math.sin(a)}" y2="${100-r2*Math.cos(a)}" stroke="${i%5?'#ffffff40':'#fff'}" stroke-width="${i%5?1:2.4}"/>`}
-for(let i=1;i<=12;i++){const a=i*30*Math.PI/180;h+=`<text x="${100+68*Math.sin(a)}" y="${100-68*Math.cos(a)+5}" text-anchor="middle" fill="#dfe3ff" font-size="14" font-weight="600">${bd(i)}</text>`}$('tk').innerHTML=h}
+function dial(){let h='';for(let i=0;i<60;i++){const a=i*6*Math.PI/180,mj=i%5==0,r1=mj?86:90,r2=95;h+=`<line x1="${100+r1*Math.sin(a)}" y1="${100-r1*Math.cos(a)}" x2="${100+r2*Math.sin(a)}" y2="${100-r2*Math.cos(a)}" stroke="#fff" stroke-opacity="${mj?1:.4}" stroke-width="${mj?2.2:1}"/>`}
+for(let i=1;i<=12;i++){const a=i*30*Math.PI/180;h+=`<text x="${100+69*Math.sin(a)}" y="${100-69*Math.cos(a)}" text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="19" font-weight="600" font-family="-apple-system,'SF Pro Display','Segoe UI',Inter,Arial,sans-serif">${i}</text>`}$('tk').innerHTML=h}
 async function gem(model,body){const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':S.key},body:JSON.stringify(body)});if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,160));return r.json()}
-async function gtts(t){let er;for(const mo of [S.tts,'gemini-2.5-flash-preview-tts']){try{return await gtts1(t,mo)}catch(e){er=e}}throw er}
-async function gtts1(text,mo){const j=await gem(mo,{contents:[{parts:[{text}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:'Kore'}}}}});
+async function gtts(t){let er;for(const [mo,me] of [[S.tts,1],[S.tts,0],['gemini-2.5-flash-preview-tts',0]]){try{return await gtts1(t,mo,me)}catch(e){er=e}}throw er}
+async function gtts1(text,mo,meta){const j=await gem(mo,{contents:[{parts:[meta?{text,speech_metadata:{style:'sweet, soft, gentle young woman'}}:{text:/3\.\d/.test(mo)?text:"Say in a sweet, soft, gentle young woman's voice: "+text}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:S.voice}}}}});
 const p=j.candidates[0].content.parts.find(x=>x.inlineData).inlineData,bin=Uint8Array.from(atob(p.data),ch=>ch.charCodeAt(0));ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();let buf;
 if(/l16|pcm/i.test(p.mimeType)){const rate=+((/rate=(\d+)/.exec(p.mimeType)||[])[1]||24000),s=new Int16Array(bin.buffer,0,bin.length>>1);buf=ctx.createBuffer(1,s.length,rate);const d=buf.getChannelData(0);for(let i=0;i<s.length;i++)d[i]=s[i]/32768}else buf=await ctx.decodeAudioData(bin.buffer.slice(0));
 try{cur&&cur.stop()}catch(e){}cur=ctx.createBufferSource();cur.buffer=buf;cur.connect(ctx.destination);cur.start()}
 const beep=()=>{try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=880;g.gain.setValueAtTime(.25,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.6);o.start();o.stop(ctx.currentTime+.6)}catch(e){}};
-function local(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='bn-BD';const v=speechSynthesis.getVoices().find(v=>/^bn/i.test(v.lang));if(v)u.voice=v;u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function local(t){try{const en=S.lang=='en',vs=speechSynthesis.getVoices(),pk=vs.filter(v=>v.lang.toLowerCase().startsWith(en?'en':'bn')),v=pk.find(v=>/female|nabanita|tanishaa|zira|aria|jenny|samantha/i.test(v.name))||pk[0],u=new SpeechSynthesisUtterance(t);u.lang=en?'en-US':'bn-BD';if(v)u.voice=v;u.pitch=1.35;u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const EN={'ঘুম থেকে উঠো, ফ্রেশ হও':'Wake up & freshen up','সকালের নাস্তা':'Breakfast','কোচিংয়ে যাওয়া':'Going to coaching','কোচিং ক্লাস':'Coaching class','কোচিং ক্লাস ১':'Coaching class 1','কোচিং ক্লাস ২':'Coaching class 2','বাসায় ফেরা':'Back home','ফ্রেশ হও, পানি খাও':'Freshen up, drink water','দুপুরের খাবার ও নামাজ':'Lunch & prayer','বের হওয়ার প্রস্তুতি':'Get ready to leave','বিকালের নাস্তা ও বিশ্রাম':'Evening snack & rest','হাঁটাহাঁটি / ফ্যামিলি টাইম':'Walk / family time','রাতের খাবার':'Dinner','আজকের নোট রিভিশন ও কালকের প্ল্যান':"Revise today's notes & plan tomorrow",'নাস্তা':'Breakfast','হাঁটাহাঁটি / খেলাধুলা':'Walk / sports','ছোট বিরতি':'Short break','গোসল, জুমার প্রস্তুতি / নামাজ':"Bath & Jumu'ah prayer",'দুপুরের খাবার':'Lunch','বিশ্রাম':'Rest','খেলাধুলা / হাঁটা':'Sports / walk','সাপ্তাহিক রিভিশন ও মডেল টেস্ট':'Weekly revision & model test','পরের সপ্তাহের প্ল্যান ও বিশ্রাম':'Plan next week & rest','ঘুমের সময়':'Sleep time','পদার্থ ১ম পত্র':'Physics 1st Paper','রসায়ন ১ম পত্র':'Chemistry 1st Paper','উচ্চতর গণিত ১ম পত্র':'Higher Math 1st Paper','জীববিজ্ঞান ১ম পত্র':'Biology 1st Paper','পদার্থ ২য় পত্র':'Physics 2nd Paper','রসায়ন ২য় পত্র':'Chemistry 2nd Paper','উচ্চতর গণিত ২য় পত্র':'Higher Math 2nd Paper','জীববিজ্ঞান ২য় পত্র':'Biology 2nd Paper','বাংলা ১ম পত্র':'Bangla 1st Paper','ইংরেজি ১ম পত্র':'English 1st Paper','আইসিটি':'ICT','বাংলা ২য় পত্র':'Bangla 2nd Paper','ইংরেজি ২য় পত্র':'English 2nd Paper'};
+const TL=x=>S.lang=='en'&&EN[x]?EN[x]:x,T2=(a,b)=>S.lang=='en'?b:a,KE={s:'Study',c:'Coaching',t:'Travel',f:'Meal',r:'Rest',o:'Routine',z:'Sleep'},kn=t=>S.lang=='en'?KE[t]:K[t][0];
+const T={bn:{title:'HSC ২০২৭ স্টাডি কোচ',n_home:'হোম',n_chat:'এআই চ্যাট',n_tasks:'ডেইলি টাস্ক',n_set:'সেটিংস',ack:'✋ পড়া শুরু করেছি',subj:'📚 আজকের বিষয়',t_set:'⚙ সেটিংস',l_key:'Gemini API Key (<a href="https://aistudio.google.com/apikey" target="_blank">ফ্রিতে নাও</a>)',l_lang:'ভাষা (পুরো অ্যাপ)',l_name:'এআই সহকারীর নাম (ডাকলে সাড়া দেবে)',l_tm:'টেক্সট মডেল',l_vm:'ভয়েস মডেল',l_voice:'মেয়ের কণ্ঠ (স্থায়ী)',c_wake:'🎙 সবসময় শুনবে ("হেই সাথী" বললে সাড়া দেবে)',c_aiv:'রিমাইন্ডারেও Gemini ভয়েস (অনলাইনে)',c_vo:'রিমাইন্ডার ভয়েস চালু',sv:'💾 সেভ',test:'🔈 ভয়েস টেস্ট',dlg:'📚 আজ কোন বিষয় কখন',close:'বন্ধ করো',ph:'লিখো, মাইকে বলো বা ছবি দাও…',st:'<b>🚀 স্টার্টআপে চালু করতে:</b> অ্যাপ ইনস্টল করা থাকলে Chrome-এ chrome://apps (Edge-এ edge://apps) খুলে অ্যাপে রাইট-ক্লিক করো, তারপর সাইন-ইনের সময় চালু হওয়ার অপশনটা অন করো। না পেলে Win+R চেপে shell:startup লিখে Enter দাও, ওই ফোল্ডারে অ্যাপের শর্টকাট কপি করো। মাইক সবসময় শুনতে অ্যাপটা খোলা থাকতে হয়। Key শুধু তোমার ডিভাইসেই থাকে।'},
+en:{title:'HSC 2027 Study Coach',n_home:'Home',n_chat:'AI Chat',n_tasks:'Daily Tasks',n_set:'Settings',ack:'✋ I started studying',subj:"📚 Today's subjects",t_set:'⚙ Settings',l_key:'Gemini API Key (<a href="https://aistudio.google.com/apikey" target="_blank">get one free</a>)',l_lang:'Language (whole app)',l_name:'Assistant name (wake word)',l_tm:'Text model',l_vm:'Voice model',l_voice:'Female voice (fixed)',c_wake:'🎙 Always listening (say the assistant name)',c_aiv:'Gemini voice for reminders (online)',c_vo:'Reminder voice on',sv:'💾 Save',test:'🔈 Test voice',dlg:"📚 Today's study schedule",close:'Close',ph:'Type, speak, or attach a photo…',st:'<b>🚀 Start at login:</b> With the app installed, open chrome://apps (edge://apps in Edge), right-click the app and turn on the start-at-sign-in option. If you cannot find it, press Win+R, type shell:startup, and copy the app shortcut into that folder. The app must stay open for always-listening. Your key stays on this device only.'}};
+function applyLang(){document.documentElement.lang=S.lang;document.title=T[S.lang].title;document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=T[S.lang][e.dataset.t]);document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=T[S.lang][e.dataset.ph])}
 const toast=t=>{$('vs').textContent=t};
 async function say(t,force){if(!V&&!force)return;mute=Date.now()+4500;beep();
-if(online()&&S.aiv){try{await gtts(t);toast('🔊 Gemini ভয়েস চলছে');return}catch(e){toast('⚠ Gemini ভয়েস হয়নি: '+e.message.slice(0,130))}}
-else if(force)toast(!S.key?'Gemini API Key না দিলে শুধু বিপ বাজবে। Key দিয়ে সেভ করে আবার টেস্ট করো।':'অফলাইন ভয়েস ব্যবহার হচ্ছে');
-setTimeout(()=>{if(!speechSynthesis.getVoices().some(v=>/^bn/i.test(v.lang)))toast($('vs').textContent+' (এই ডিভাইসে বাংলা ভয়েস নেই, তাই শুধু বিপ)');local(t)},400)}
-const msg=b=>b.t=='s'?`এখন ${b.l} পড়ার সময়। অন্য কিছু পড়ে থাকলে ওটা বাদ দিয়ে এখনই ${b.l} শুরু করো।`:b.t=='c'?'কোচিং ক্লাসের সময়। মনোযোগ দিয়ে ক্লাস করো।':b.t=='t'?'বের হওয়ার সময়। '+b.l:b.t=='f'?b.l+'। খেয়ে নাও।':b.t=='z'?'ঘুমানোর সময়। ফোন রেখে ঘুমিয়ে পড়ো।':b.l;
-function netUI(){$('net').textContent=(online()?'🟢 অনলাইন':navigator.onLine?'🟡 Key নেই':'🔴 অফলাইন')+(S.wake?' · 🎙':'');$('am').textContent=online()?'(Gemini)':'(সেটিংসে Key দাও)';$('an').textContent=S.name}
+if(online()&&S.aiv){for(let i=0;i<2;i++){try{await gtts(t);toast(T2('🔊 Gemini ভয়েস চলছে','🔊 Gemini voice'));return}catch(e){toast('⚠ Gemini: '+e.message.slice(0,140))}}return}
+if(force&&!S.key)toast(T2('Key না দিলে অফলাইন ভয়েস/বিপ চলবে।','Without a key, offline voice/beep is used.'));
+setTimeout(()=>local(t),400)}
+const msg=b=>S.lang=='en'?(b.t=='s'?`Time to study ${TL(b.l)}. If you're studying something else, switch to ${TL(b.l)} right now.`:b.t=='c'?'Coaching time. Stay focused in class.':b.t=='t'?'Time to leave. '+TL(b.l):b.t=='f'?TL(b.l)+'. Go eat.':b.t=='z'?'Bedtime. Put the phone away and sleep.':TL(b.l)):(b.t=='s'?`এখন ${b.l} পড়ার সময়। অন্য কিছু পড়ে থাকলে ওটা বাদ দিয়ে এখনই ${b.l} শুরু করো।`:b.t=='c'?'কোচিং ক্লাসের সময়। মনোযোগ দিয়ে ক্লাস করো।':b.t=='t'?'বের হওয়ার সময়। '+b.l:b.t=='f'?b.l+'। খেয়ে নাও।':b.t=='z'?'ঘুমানোর সময়। ফোন রেখে ঘুমিয়ে পড়ো।':b.l);
+function netUI(){$('net').textContent=(online()?T2('🟢 অনলাইন','🟢 Online'):navigator.onLine?T2('🟡 Key নেই','🟡 No key'):T2('🔴 অফলাইন','🔴 Offline'))+(S.wake?' · 🎙':'');$('am').textContent=online()?'(Gemini)':T2('(সেটিংসে Key দাও)','(add key in Settings)');$('an').textContent=S.name}
 function show(p){document.querySelectorAll('.pg').forEach(e=>e.classList.toggle('on',e.id=='p-'+p));document.querySelectorAll('#nav button').forEach(e=>e.classList.toggle('on',e.dataset.p==p))}
 document.querySelectorAll('#nav button').forEach(e=>e.onclick=()=>show(e.dataset.p));
 function list(){const d=view,t0d=new Date(),ws=new Date(t0d.getFullYear(),t0d.getMonth(),t0d.getDate()-(t0d.getDay()+1)%7);
 $('tb').innerHTML=[6,0,1,2,3,4,5].map(x=>{const dt=new Date(ws.getFullYear(),ws.getMonth(),ws.getDate()+(x+1)%7);return `<button class="dy ${x==d?'on':''}" onclick="view=${x};list()"><small>${SN(x)}</small><b>${bd(dt.getDate())}</b><i>${x==t0d.getDay()?(S.lang=='bn'?'আজ':'Today'):'&nbsp;'}</i></button>`}).join('');
 const isT=d==t0d.getDay(),mi=t0d.getHours()*60+t0d.getMinutes();
-$('ls').innerHTML=PL[d].map(b=>`<div class="it ${isT&&mi>=b.a&&mi<b.b?'cur':''} ${isT&&mi>=b.b?'past':''}" style="--k:${K[b.t][1]}"><span class="tm">${fmt(b.a)} – ${fmt(b.b)}</span><b>${b.l}</b>${b.t=='s'&&isT?`<input type="checkbox" ${done(b.i)?'checked':''} onchange="LS('hsc:'+today()+':${b.i}',this.checked?'1':'0');hs()">`:`<span class="mut">${K[b.t][0]}</span>`}</div>`).join('')}
-function hs(){const n=new Date(),mi=n.getHours()*60+n.getMinutes();$('hsl').innerHTML=PL[n.getDay()].filter(b=>b.t=='s').map(b=>`<div class="it ${mi>=b.a&&mi<b.b?'cur':''} ${mi>=b.b?'past':''}" style="--k:var(--s)"><span class="tm">${fmt(b.a)} – ${fmt(b.b)}</span><b>${b.l}</b>${done(b.i)?'✅':''}</div>`).join('')}
+$('ls').innerHTML=PL[d].map(b=>`<div class="it ${isT&&mi>=b.a&&mi<b.b?'cur':''} ${isT&&mi>=b.b?'past':''}" style="--k:${K[b.t][1]}"><span class="tm">${fmt(b.a)} – ${fmt(b.b)}</span><b>${TL(b.l)}</b>${b.t=='s'&&isT?`<input type="checkbox" ${done(b.i)?'checked':''} onchange="LS('hsc:'+today()+':${b.i}',this.checked?'1':'0');hs()">`:`<span class="mut">${kn(b.t)}</span>`}</div>`).join('')}
+function hs(){const n=new Date(),mi=n.getHours()*60+n.getMinutes();$('hsl').innerHTML=PL[n.getDay()].filter(b=>b.t=='s').map(b=>`<div class="it ${mi>=b.a&&mi<b.b?'cur':''} ${mi>=b.b?'past':''}" style="--k:var(--s)"><span class="tm">${fmt(b.a)} – ${fmt(b.b)}</span><b>${TL(b.l)}</b>${done(b.i)?'✅':''}</div>`).join('')}
 function tick(){const n=new Date(),d=n.getDay(),mi=n.getHours()*60+n.getMinutes(),sc=n.getSeconds(),b=blk(d,mi);
 $('hh').setAttribute('transform',`rotate(${(n.getHours()%12+n.getMinutes()/60)*30} 100 100)`);$('mh').setAttribute('transform',`rotate(${(n.getMinutes()+sc/60)*6} 100 100)`);$('sh').setAttribute('transform',`rotate(${sc*6} 100 100)`);
 $('dig').textContent=fmt(mi);$('dt').textContent=DN(d)+', '+bd(n.toLocaleDateString('en-GB'));
 const key=d+'-'+b.a;if(key!=lk){lk=key;t0=Date.now();ack=false;nag=0;say(msg(b))}
 if(mi!=lm){lm=mi;list();hs()}
 const rem=b.b*60-(mi*60+sc),nxt=b.t=='z'?PL[d][0]:blk(d,b.b%1440),tot=(b.b-b.a)*60;
-$('p-home').style.setProperty('--k',K[b.t][1]);$('ch').textContent=K[b.t][0];$('nl').textContent=b.l;$('nr').textContent=fmt(b.a<0?1350:b.a)+' – '+fmt(b.b);
+$('p-home').style.setProperty('--k',K[b.t][1]);$('ch').textContent=kn(b.t);$('nl').textContent=TL(b.l);$('nr').textContent=fmt(b.a<0?1350:b.a)+' – '+fmt(b.b);
 $('cd').textContent=bd(String(Math.floor(rem/60)).padStart(2,'0'))+':'+bd(String(rem%60).padStart(2,'0'));
-$('pb').style.width=Math.min(100,(tot-rem)/tot*100)+'%';$('nx').textContent='পরে: '+(nxt?fmt(nxt.a)+' · '+nxt.l:'');$('ack').style.display=b.t=='s'&&!ack?'':'none';
-if(b.t=='s'&&!ack&&Date.now()-t0>180000+nag*300000){nag++;say(`এখনো ${b.l} শুরু করোনি? তাড়াতাড়ি শুরু করো, না হলে তোমার রেজাল্ট খারাপ হবে।`)}
-if(rem<=300&&rem>298&&warn!=key&&nxt&&['t','c','s'].includes(nxt.t)&&b.t!='z'){warn=key;say(`পাঁচ মিনিট পরে ${nxt.t=='s'?nxt.l+' পড়ার সময়':nxt.l}।`)}}
+$('pb').style.width=Math.min(100,(tot-rem)/tot*100)+'%';$('nx').textContent=T2('পরে: ','Next: ')+(nxt?fmt(nxt.a)+' · '+TL(nxt.l):'');$('ack').style.display=b.t=='s'&&!ack?'':'none';
+if(b.t=='s'&&!ack&&Date.now()-t0>180000+nag*300000){nag++;say(S.lang=='en'?`Haven't started ${TL(b.l)} yet? Start now, or your result will suffer.`:`এখনো ${b.l} শুরু করোনি? তাড়াতাড়ি শুরু করো, না হলে তোমার রেজাল্ট খারাপ হবে।`)}
+if(rem<=300&&rem>298&&warn!=key&&nxt&&['t','c','s'].includes(nxt.t)&&b.t!='z'){warn=key;say(S.lang=='en'?`In five minutes: ${TL(nxt.l)}.`:`পাঁচ মিনিট পরে ${nxt.t=='s'?nxt.l+' পড়ার সময়':nxt.l}।`)}}
 function add(t,w,im){const e=document.createElement('div');e.className='m '+w;if(im){const i=new Image();i.src=im;i.style.cssText='max-width:220px;border-radius:12px;display:block;margin-bottom:6px';e.append(i)}e.append(document.createTextNode(t));$('log').append(e);$('log').scrollTop=1e9;return e}
 async function genc(body){let er;for(const mo of [S.text,'gemini-2.5-flash']){for(const th of [1,0]){try{const b=th?{...body,generationConfig:{...body.generationConfig,thinkingConfig:{thinkingBudget:0}}}:body;return await gem(mo,b)}catch(e){er=e}}}throw er}
 function clr(){img=null;$('pv').style.display='none';$('pv').innerHTML=''}
 async function ask(text){text=(text||'').trim();if(!text&&!img)return;const im=img;add(text||'📷 ছবি','u',im&&'data:'+im.m+';base64,'+im.d);$('q').value='';clr();
 if(!online()){add('এআই চালু করতে ⚙ সেটিংসে Gemini API Key দাও এবং ইন্টারনেট চালু রাখো।','a');return}
 const n=new Date(),mi=n.getHours()*60+n.getMinutes(),b=blk(n.getDay(),mi),plan=PL[n.getDay()].map(x=>fmt(x.a)+'-'+fmt(x.b)+' '+x.l).join('; ');
-const sys=`তুমি "${S.name}", HSC ২০২৭ পরীক্ষার্থীর (বিজ্ঞান বিভাগ, বাংলাদেশ, সিলেবাস মাত্র ২০% শেষ) ব্যক্তিগত এআই স্টাডি সহকারী ও এজেন্ট। সবসময় সহজ চলিত বাংলায় উত্তর দাও। সালাম বা হাই বললে আন্তরিকভাবে ছোট উত্তর দাও (যেমন "হ্যাঁ বলো, শুনছি!")। কথোপকথন ও রুটিনের প্রশ্নে ১-৩ বাক্যে ছোট উত্তর দাও। পড়ার প্রশ্ন বা ছবির সমস্যা (অঙ্ক, পদার্থ, রসায়ন, জীববিজ্ঞান ইত্যাদি) হলে ধাপে ধাপে সঠিক সমাধান ও শেষে উত্তর দাও; গাণিতিক চিহ্ন সাধারণ টেক্সটে লেখো। এখন সময়: ${fmt(mi)}, চলমান ব্লক: ${b.l} (${K[b.t][0]}), ছাত্র পড়া শুরু করেছে কি: ${ack?'হ্যাঁ':'না'}। আজকের প্ল্যান: ${plan}। কাজ করার জন্য উত্তরের একদম শেষে দরকারমতো মার্কার যোগ করো: ছাত্র পড়া শুরু করেছে বললে [[ack]]; ব্লক শেষ করেছে বললে [[done]]; কোনো পেজ খুলতে বললে [[page:home]] বা [[page:tasks]] বা [[page:set]]। মার্কার ছাড়া অন্য কিছু ব্র্যাকেটে লিখো না।`;
+const sys=`${S.lang=='en'?'IMPORTANT: Always reply in simple English. ':''}তুমি "${S.name}", HSC ২০২৭ পরীক্ষার্থীর (বিজ্ঞান বিভাগ, বাংলাদেশ, সিলেবাস মাত্র ২০% শেষ) ব্যক্তিগত এআই স্টাডি সহকারী ও এজেন্ট। সবসময় সহজ চলিত বাংলায় উত্তর দাও। সালাম বা হাই বললে আন্তরিকভাবে ছোট উত্তর দাও (যেমন "হ্যাঁ বলো, শুনছি!")। কথোপকথন ও রুটিনের প্রশ্নে ১-৩ বাক্যে ছোট উত্তর দাও। পড়ার প্রশ্ন বা ছবির সমস্যা (অঙ্ক, পদার্থ, রসায়ন, জীববিজ্ঞান ইত্যাদি) হলে ধাপে ধাপে সঠিক সমাধান ও শেষে উত্তর দাও; গাণিতিক চিহ্ন সাধারণ টেক্সটে লেখো। এখন সময়: ${fmt(mi)}, চলমান ব্লক: ${b.l} (${kn(b.t)}), ছাত্র পড়া শুরু করেছে কি: ${ack?'হ্যাঁ':'না'}। আজকের প্ল্যান: ${plan}। কাজ করার জন্য উত্তরের একদম শেষে দরকারমতো মার্কার যোগ করো: ছাত্র পড়া শুরু করেছে বললে [[ack]]; ব্লক শেষ করেছে বললে [[done]]; কোনো পেজ খুলতে বললে [[page:home]] বা [[page:tasks]] বা [[page:set]]। ছাত্র কিছু মনে করিয়ে দিতে বললে [[remind:মিনিট:বার্তা]] (যেমন [[remind:10:পানি খাও]]), ভাষা বদলাতে বললে [[lang:en]] বা [[lang:bn]], রিমাইন্ডার ভয়েস বন্ধ বা চালু করতে [[voice:off]] বা [[voice:on]]। মার্কার ছাড়া অন্য কিছু ব্র্যাকেটে লিখো না।`;
 const w=add('…','a');
 try{const parts=[];if(im)parts.push({inlineData:{mimeType:im.m,data:im.d}});parts.push({text:text||'এই ছবির প্রশ্নটা ধাপে ধাপে সমাধান করো।'});
 const j=await genc({systemInstruction:{parts:[{text:sys}]},contents:[...hist,{role:'user',parts}],generationConfig:{temperature:.7}});
-let r=j.candidates[0].content.parts.map(p=>p.text||'').join('');const acts=[...r.matchAll(/\[\[(\w+)(?::(\w+))?\]\]/g)];r=r.replace(/\[\[[^\]]*\]\]/g,'').trim()||'ঠিক আছে।';
-acts.forEach(a=>{if(a[1]=='ack'){ack=true;$('ack').style.display='none'}if(a[1]=='done'&&b.t=='s'){LS('hsc:'+today()+':'+b.i,'1');list();hs()}if(a[1]=='page'&&['home','tasks','set','chat'].includes(a[2]))show(a[2])});
+let r=j.candidates[0].content.parts.map(p=>p.text||'').join('');const acts=[...r.matchAll(/\[\[(\w+)(?::([^\]]*))?\]\]/g)];r=r.replace(/\[\[[^\]]*\]\]/g,'').trim()||'ঠিক আছে।';
+acts.forEach(a=>{const k=a[1],v=a[2]||'';if(k=='ack'){ack=true;$('ack').style.display='none'}if(k=='done'&&b.t=='s'){LS('hsc:'+today()+':'+b.i,'1');list();hs()}if(k=='page'&&['home','tasks','set','chat'].includes(v))show(v);if(k=='remind'){const q=v.split(':'),mn=+q[0],tx=q.slice(1).join(':')||T2('সময় হয়েছে','Time is up');if(mn>0)setTimeout(()=>{add('⏰ '+tx,'a');say(tx,true)},mn*60000)}if(k=='lang'&&(v=='en'||v=='bn')){S.lang=v;LS('g:lang',v);$('k5').value=v;applyLang();netUI();dial();list();hs()}if(k=='voice'){V=S.vo=v=='on';LS('g:vo',V?'1':'0');$('k6').checked=V}});
 w.textContent=r;hist.push({role:'user',parts:[{text:text||'(ছবি)'}]},{role:'model',parts:[{text:r}]});hist=hist.slice(-12);
-say(r.length<280?r:'সমাধান লিখে দিয়েছি, দেখে নাও।',true)}catch(e){w.textContent='সমস্যা হয়েছে: '+e.message.slice(0,170)+'\n(সেটিংসে Key ও মডেলের নাম দেখো)'}}
+say(r.length<280?r:T2('সমাধান লিখে দিয়েছি, দেখে নাও।','I wrote the solution out, take a look.'),true)}catch(e){w.textContent='সমস্যা হয়েছে: '+e.message.slice(0,170)+'\n(সেটিংসে Key ও মডেলের নাম দেখো)'}}
 $('att').onclick=()=>$('fl').click();
 $('fl').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const sc=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*sc;c.height=im.height*sc;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const u=c.toDataURL('image/jpeg',.85);img={m:'image/jpeg',d:u.split(',')[1]};$('pv').innerHTML=`<img src="${u}"><button onclick="clr()">✕</button>`;$('pv').style.display='flex'};im.src=URL.createObjectURL(f);e.target.value=''};
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -164,7 +167,7 @@ if(rec){rec.stop();return}rec=new SR();rec.lang='bn-BD';rec.onstart=()=>$('mic')
 function hv(t){t=t.trim();if(!t)return;if(wl){wl=false;clearTimeout(wt);show('chat');ask(t);return}
 const l=t.toLowerCase(),ns=[S.name,'সাথী','সাথি','sathi','saathi'].map(x=>x.toLowerCase());const hit=ns.find(x=>l.includes(x));if(!hit)return;
 const rest=t.slice(l.indexOf(hit)+hit.length).replace(/^[\s,।.!?]+/,'');
-if(rest.length>3){show('chat');ask(rest)}else{wl=true;say('হ্যাঁ বলো, শুনছি।',true);clearTimeout(wt);wt=setTimeout(()=>wl=false,12000)}}
+if(rest.length>3){show('chat');ask(rest)}else{wl=true;say(T2('হ্যাঁ বলো, শুনছি।','Yes, I am listening.'),true);clearTimeout(wt);wt=setTimeout(()=>wl=false,12000)}}
 function wakeStop(){try{wk&&(wk.onend=null,wk.stop())}catch(e){}wk=null}
 function wakeStart(){if(!SR){add('এই ব্রাউজারে ভয়েস রিকগনিশন নেই। Chrome বা Edge ব্যবহার করো।','a');return}wakeStop();
 wk=new SR();wk.lang='bn-BD';wk.continuous=true;wk.interimResults=false;
@@ -173,15 +176,15 @@ wk.onerror=e=>{if(e.error=='not-allowed'||e.error=='service-not-allowed'){S.wake
 wk.onend=()=>{if(S.wake)setTimeout(()=>{try{wk.start()}catch(x){}},500)};try{wk.start()}catch(e){}}
 $('send').onclick=()=>ask($('q').value);$('q').onkeydown=e=>{if(e.key=='Enter')ask($('q').value)};
 $('ack').onclick=()=>{ack=true;$('ack').style.display='none'};$('sb').onclick=()=>{hs();sd.showModal()};
-$('test').onclick=()=>say('এখন পদার্থ পড়ার সময়। তাড়াতাড়ি শুরু করো, না হলে তোমার রেজাল্ট খারাপ হবে।',true);
-function fill(){$('k1').value=S.key;$('k2').value=S.text;$('k3').value=S.tts;$('k4').checked=S.aiv;$('k5').value=S.lang;$('k6').checked=S.vo;$('k7').value=S.name;$('k8').checked=S.wake}
-$('sv').onclick=()=>{S.key=$('k1').value.trim();S.text=$('k2').value.trim()||S.text;S.tts=$('k3').value.trim()||S.tts;S.aiv=$('k4').checked;S.lang=$('k5').value;S.vo=V=$('k6').checked;S.name=$('k7').value.trim()||'সাথী';const w=$('k8').checked;
+$('test').onclick=()=>say(T2('এখন পদার্থ পড়ার সময়। তাড়াতাড়ি শুরু করো, না হলে তোমার রেজাল্ট খারাপ হবে।','Time to study physics. Start now, or your result will suffer.'),true);
+function fill(){$('k1').value=S.key;$('k2').value=S.text;$('k3').value=S.tts;$('k4').checked=S.aiv;$('k5').value=S.lang;$('k6').checked=S.vo;$('k7').value=S.name;$('k8').checked=S.wake;$('k9').value=S.voice;applyLang()}
+$('sv').onclick=()=>{S.key=$('k1').value.trim();S.text=$('k2').value.trim()||S.text;S.tts=$('k3').value.trim()||S.tts;S.aiv=$('k4').checked;S.lang=$('k5').value;S.vo=V=$('k6').checked;S.name=$('k7').value.trim()||'সাথী';S.voice=$('k9').value;LS('g:voice',S.voice);const w=$('k8').checked;
 LS('g:key',S.key);LS('g:text',S.text);LS('g:tts',S.tts);LS('g:aiv',S.aiv?'1':'0');LS('g:lang',S.lang);LS('g:vo',S.vo?'1':'0');LS('g:name',S.name);LS('g:wake',w?'1':'0');
-if(w&&!S.wake){S.wake=true;wakeStart()}else if(!w){S.wake=false;wakeStop()}netUI();dial();lm=-1;toast('✔ সেভ হয়েছে')};
+if(w&&!S.wake){S.wake=true;wakeStart()}else if(!w){S.wake=false;wakeStop()}applyLang();netUI();dial();lm=-1;list();hs();toast(T2('✔ সেভ হয়েছে','✔ Saved'))};
 let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('ins').style.display='inline-block'});$('ins').onclick=()=>dp&&dp.prompt();
 addEventListener('online',netUI);addEventListener('offline',netUI);
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 try{speechSynthesis.getVoices()}catch(e){}
-fill();netUI();add(`আসসালামু আলাইকুম! আমি ${S.name}, তোমার স্টাডি সহকারী। লিখো, বলো, বা ছবি দিয়ে যেকোনো পড়ার সমস্যা জিজ্ঞেস করো।`,'a');
+fill();netUI();add(T2(`আসসালামু আলাইকুম! আমি ${S.name}, তোমার স্টাডি সহকারী। লিখো, বলো, বা ছবি দিয়ে যেকোনো পড়ার সমস্যা জিজ্ঞেস করো।`,`Hello! I'm ${S.name}, your study assistant. Type, speak, or send a photo of any study problem.`),'a');
 dial();tick();setInterval(tick,1000);if(S.wake)wakeStart();
 </script></body></html>
