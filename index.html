@@ -175,6 +175,13 @@ main{padding-inline:46px}
 :root{--grad:#1e3a8a;--ac:#2f56c9}
 .nav button.on,.snav button.on,.seg button.on,.dy.on,button.b:not(.g),.m.u{background:var(--grad);color:#fff;border-color:#4a6fd8;box-shadow:inset 0 0 0 1px #4a6fd8,0 6px 18px #0006}
 .dy.on small,.dy.on i{color:#fff}.logo{background:var(--grad);color:#fff;box-shadow:inset 0 0 0 1px #4a6fd8}
+
+/* v20: সব লেখা ও বাটন পুরো দেখা যাবে */
+.hero{display:flex;flex-direction:column;align-items:center;padding:14px 18px;gap:8px}
+.hero>*{flex-shrink:0;margin-block:0!important}.hero .ring{flex:1 1 0;min-height:70px;width:100%;max-height:300px;aspect-ratio:auto;container-type:size}
+.hero .ring svg{width:100%;height:100%}.hero .ring #cd{font-size:19cqmin;line-height:1.3}.hero .nx,.hero #gp{padding-block:8px}.hero button.b{padding-block:9px}
+.hero #nl{line-height:1.35}#nr{font-size:18px;font-weight:600;color:var(--tx);line-height:1.5}
+.line time{font-size:15px;color:#c4c6d6}
 </style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Noto+Sans+Bengali:wght@500;700&family=Baloo+Da+2:wght@500;700&family=Tiro+Bangla&display=swap"></head><body>
 <div class="app">
 <header class="top"><div class="logo"><svg class="ic" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11.500V17c3 2.500 9 2.500 12 0v-5.500M22 9v6"/></svg></div><div><h1 data-t="title">HSC ২০২৭ স্টাডি কোচ</h1><small id="dt"></small></div><div class="sp"></div>
@@ -196,13 +203,14 @@ main{padding-inline:46px}
 <dialog id="sd"><h2 style="margin:0 0 12px" data-t="dlg">📚 আজ কোন বিষয় কখন</h2><div id="hsl"></div><div class="row"><button class="b g" onclick="sd.close()" data-t="close">বন্ধ করো</button></div></dialog>
 <div id="hd" style="position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#000c;border:1px solid var(--gb);padding:8px 16px;border-radius:99px;display:none;z-index:9;font-size:14px;max-width:90vw"></div>
 <script>
-const APP_VER=19;
+const APP_VER=21;
+try{if(!localStorage.getItem('g:m20')){localStorage.setItem('g:loc','1');localStorage.setItem('g:vo','1');localStorage.setItem('g:m20','1')}}catch(e){}
 const $=i=>document.getElementById(i),m=s=>{const[a,b]=s.split(':');return a*60+ +b};
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
 const S={key:LS('g:key')||'',text:LS('g:text')||'gemini-flash-latest',tts:LS('g:tts')||'gemini-3.8-flash-lite-tts',aiv:LS('g:aiv')!='0',lang:LS('g:lang')||'bn',vo:LS('g:vo')!='0',name:LS('g:name')||'সাথী',wake:LS('g:wake')!='0',sci:+(LS('g:sci')||20),voice:LS('g:voice')||'Leda',loc:LS('g:loc')=='1'};
 const noP=x=>String(x).replace(/\s*(১ম|২(?:\u09df|\u09af\u09bc))\s*পত্র|\s*(1st|2nd) Paper/gi,''),spk=noP;
 const bd=s=>S.lang=='bn'?String(s).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]):String(s);
-const fmt=x=>{x%=1440;const h=Math.floor(x/60),n=x%60,t=bd(((h+11)%12+1)+':'+String(n).padStart(2,'0'));if(S.lang=='en')return t+' '+(h<12?'AM':'PM');return(h<12?'সকাল':h<15?'দুপুর':h<18?'বিকাল':h<20?'সন্ধ্যা':'রাত')+' '+t};
+const fmt=x=>{x%=1440;const h=Math.floor(x/60),n=x%60,t=((h+11)%12+1)+':'+String(n).padStart(2,'0');if(S.lang=='en')return t+' '+(h<12?'AM':'PM');return(h<12?'সকাল':h<15?'দুপুর':h<18?'বিকাল':h<20?'সন্ধ্যা':'রাত')+' '+t};
 const K={s:['পড়া','var(--s)'],c:['কোচিং','var(--c)'],t:['যাতায়াত','var(--t)'],f:['খাওয়া','var(--f)'],r:['বিশ্রাম','var(--r)'],o:['রুটিন','var(--o)'],z:['ঘুম','var(--z)'],p:['নামাজ','#f5c451']};
 const DNB=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'],DNE=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],SNB=['রবি','সোম','মঙ্গল','বুধ','বৃহঃ','শুক্র','শনি'],SNE=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const DN=d=>(S.lang=='bn'?DNB:DNE)[d],SN=d=>(S.lang=='bn'?SNB:SNE)[d];
@@ -355,7 +363,7 @@ const key=d+'-'+b.a;if(key!=lk){lk=key;t0=Date.now();ack=false;nag=0;say(msg(b))
 if(mi!=lm){lm=mi;list();hs();gapUI()}
 const rem=b.b*60-(mi*60+sc),nxt=b.t=='z'?PL[d][0]:blk(d,b.b%1440),tot=(b.b-b.a)*60;
 $('p-home').style.setProperty('--k',K[b.t][1]);$('ch').textContent=kn(b.t);$('nl').textContent=TL(b.l);$('nr').textContent=fmt(b.a<0?b.a+1440:b.a)+' – '+fmt(b.b);
-$('cd').textContent=bd(String(Math.floor(rem/60)).padStart(2,'0'))+':'+bd(String(rem%60).padStart(2,'0'));
+$('cd').textContent=String(Math.floor(rem/60)).padStart(2,'0')+':'+String(String(rem%60).padStart(2,'0'));
 $('pb').style.width=Math.min(100,(tot-rem)/tot*100)+'%';$('nx').textContent=T2('পরে: ','Next: ')+(nxt?fmt(nxt.a)+' · '+TL(nxt.l):'');$('ack').style.display=b.t=='s'&&!ack?'':'none';
 if(b.t=='s'&&!ack&&Date.now()-t0>600000+nag*1200000){nag++;say(S.lang=='en'?`Haven't started ${TL(b.l)} yet? Start now, or your result will suffer.`:`এখনো ${b.l} শুরু করোনি? তাড়াতাড়ি শুরু করো, না হলে তোমার রেজাল্ট খারাপ হবে।`)}
 if(rem<=300&&rem>298&&warn!=key&&nxt&&['t','c'].includes(nxt.t)&&b.t!='z'){warn=key;say(S.lang=='en'?`In five minutes: ${TL(nxt.l)}.`:`পাঁচ মিনিট পরে ${nxt.t=='s'?nxt.l+' পড়ার সময়':nxt.l}।`)}}
