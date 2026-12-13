@@ -210,7 +210,7 @@ body{text-shadow:0 1px 3px #000a}
 <dialog id="sd"><h2 style="margin:0 0 12px" data-t="dlg">📚 আজ কোন বিষয় কখন</h2><div id="hsl"></div><div class="row"><button class="b g" onclick="sd.close()" data-t="close">বন্ধ করো</button></div></dialog>
 <div id="hd" style="position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#000c;border:1px solid var(--gb);padding:8px 16px;border-radius:99px;display:none;z-index:9;font-size:14px;max-width:90vw"></div>
 <script>
-const APP_VER=23;
+const APP_VER=29;
 try{if(!localStorage.getItem('g:m20')){localStorage.setItem('g:loc','1');localStorage.setItem('g:vo','1');localStorage.setItem('g:m20','1')}}catch(e){}
 const $=i=>document.getElementById(i),m=s=>{const[a,b]=s.split(':');return a*60+ +b};
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
@@ -377,7 +377,15 @@ if(rem<=300&&rem>298&&warn!=key&&nxt&&['t','c'].includes(nxt.t)&&b.t!='z'){warn=
 function add(t,w,im){const e=document.createElement('div');e.className='m '+w;if(im){const i=new Image();i.src=im;i.style.cssText='max-width:220px;border-radius:12px;display:block;margin-bottom:6px';e.append(i)}e.append(document.createTextNode(t));$('log').append(e);$('log').scrollTop=1e9;return e}
 async function genc(body){let er;for(const mo of [S.text,'gemini-2.5-flash']){for(const th of [1,0]){try{const b=th?{...body,generationConfig:{...body.generationConfig,thinkingConfig:{thinkingBudget:0}}}:body;return await gem(mo,b)}catch(e){er=e}}}throw er}
 async function gstream(mo,body,cb){const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${mo}:streamGenerateContent?alt=sse`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':S.key},body:JSON.stringify(body)});if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,160));const rd=r.body.getReader(),dc=new TextDecoder();let buf='',full='';while(1){const{done,value}=await rd.read();if(done)break;buf+=dc.decode(value,{stream:true});let i;while((i=buf.indexOf('\n'))>=0){const ln=buf.slice(0,i).trim();buf=buf.slice(i+1);if(ln.startsWith('data:')){try{const j=JSON.parse(ln.slice(5));full+=((j.candidates&&j.candidates[0].content.parts)||[]).map(p=>p.text||'').join('');cb(full)}catch(e){}}}}return full}
-async function gsc(body,cb){let er;for(const mo of [S.text,'gemini-2.5-flash']){for(const th of [1,0]){let got=false;try{const b=th?{...body,generationConfig:{...body.generationConfig,thinkingConfig:{thinkingBudget:0}}}:body;return await gstream(mo,b,t=>{got=true;cb(t)})}catch(e){er=e;if(got)throw e}}}throw er}
+async function gsc0(body,cb){ // একটাই মডেল (সেটিংসেরটা), কম "চিন্তা"-তে দ্রুত উত্তর
+const t0=Date.now();let first=0,got=false;const f=t=>{if(!got){got=true;first=(Date.now()-t0)/1000}cb(t)};
+const g=body.generationConfig||{};let r;
+// সাধারণ কথায় দ্রুত (LOW), পড়ার প্রশ্ন, অঙ্ক বা ছবিতে ভেবে উত্তর (MEDIUM)
+const last=body.contents[body.contents.length-1].parts,q=last.map(p=>p.text||'').join(' ');
+const hard=last.some(p=>p.inlineData)||q.length>60||/[0-9০-৯=+×÷^√]|অঙ্ক|অংক|সমাধান|ব্যাখ্যা|কেন|কীভাবে|কিভাবে|সূত্র|প্রমাণ|নির্ণয়|যোগ|বিয়োগ|গুণ|ভাগ|solve|explain|why|how/i.test(q);
+try{r=await gstream(S.text,{...body,generationConfig:{...g,thinkingConfig:{thinkingLevel:hard?'MEDIUM':'LOW'}}},f)}
+catch(e){if(got||!/^400/.test(e.message))throw e;r=await gstream(S.text,body,f)}
+gsc0.sec=first.toFixed(1);return r}
 function clr(){img=null;$('pv').style.display='none';$('pv').innerHTML=''}
 async function ask(text,via){text=(text||'').trim();if(!text&&!img)return;const im=img;add(text||'📷 ছবি','u',im&&'data:'+im.m+';base64,'+im.d);$('q').value='';clr();
 if(!online()){add('এআই চালু করতে ⚙ সেটিংসে Gemini API Key দাও এবং ইন্টারনেট চালু রাখো।','a');return}
@@ -387,7 +395,7 @@ const w=add('…','a');
 try{const parts=[];if(im)parts.push({inlineData:{mimeType:im.m,data:im.d}});parts.push({text:text||'এই ছবির প্রশ্নটা ধাপে ধাপে সমাধান করো।'});
 let r=await gsc({systemInstruction:{parts:[{text:sys}]},contents:[...hist,{role:'user',parts}],generationConfig:{temperature:.7}},t=>{w.textContent=t.replace(/\[\[[\s\S]*$/,'')||'…';$('log').scrollTop=1e9});const acts=[...r.matchAll(/\[\[(\w+)(?::([^\]]*))?\]\]/g)];r=r.replace(/\[\[[^\]]*\]\]/g,'').trim()||'ঠিক আছে।';
 acts.forEach(a=>{const k=a[1],v=a[2]||'';if(k=='ack'){ack=true;$('ack').style.display='none'}if(k=='done'&&b.t=='s'){LS('hsc:'+today()+':'+b.i,'1');list();hs()}if(k=='page'&&['home','tasks','set','chat'].includes(v))show(v);if(k=='remind'){const q=v.split(':'),mn=+q[0],tx=q.slice(1).join(':')||T2('সময় হয়েছে','Time is up');if(mn>0)setTimeout(()=>{add('⏰ '+tx,'a');say(tx,true)},mn*60000)}if(k=='lang'&&(v=='en'||v=='bn')){S.lang=v;LS('g:lang',v);$('k5').value=v;applyLang();netUI();dial();list();hs()}if(k=='voice'){V=S.vo=v=='on';LS('g:vo',V?'1':'0');$('k6').checked=V}});
-w.textContent=r;hist.push({role:'user',parts:[{text:text||'(ছবি)'}]},{role:'model',parts:[{text:r}]});hist=hist.slice(-12);
+w.textContent=r+'\n⏱ '+gsc.sec+'s · '+gsc.who;hist.push({role:'user',parts:[{text:text||'(ছবি)'}]},{role:'model',parts:[{text:r}]});hist=hist.slice(-12);
 via&&say(r.length<280?r:T2('সমাধান লিখে দিয়েছি, দেখে নাও।','I wrote the solution out, take a look.'),true)}catch(e){w.textContent='সমস্যা হয়েছে: '+e.message.slice(0,170)+'\n(সেটিংসে Key ও মডেলের নাম দেখো)'}}
 $('att').onclick=()=>$('fl').click();
 $('fl').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const sc=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*sc;c.height=im.height*sc;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const u=c.toDataURL('image/jpeg',.85);img={m:'image/jpeg',d:u.split(',')[1]};$('pv').innerHTML=`<img src="${u}"><button onclick="clr()">✕</button>`;$('pv').style.display='flex'};im.src=URL.createObjectURL(f);e.target.value=''};
@@ -473,4 +481,33 @@ const get=async n=>{try{const key=new URL(n+'?k=23',location.href.split('?')[0])
 let r=c&&await c.match(key);if(!r){r=await fetch(n+'?c=1',{cache:'no-store'});if(r.status!==200||(await r.clone().blob()).size<100000)return null;if(c)await c.put(key,r.clone()).catch(()=>{})}return URL.createObjectURL(await r.blob())}catch(e){return null}};
 const u=(matchMedia('(max-width:860px) and (orientation:portrait)').matches&&await get('wall-phone.mp4'))||await get('wall.mp4');
 if(!u)return;v.src=u;const play=()=>v.play().catch(()=>{});play();addEventListener('pointerdown',play,{once:true})})();
-</script></body></html>
+
+/* ভাসমান টাইমার (ল্যাপটপের Chrome/Edge) */
+(function(){const PIP=window.documentPictureInPicture,row=document.querySelector('#p-home .hero .row');if(!PIP||!row)return;
+const bt=document.createElement('button');bt.className='b g';row.appendChild(bt);const label=()=>bt.textContent=T2('⧉ ভাসমান টাইমার','⧉ Floating timer');label();setInterval(label,2000);
+let w=null;bt.onclick=async()=>{if(w){w.close();return}
+try{w=await PIP.requestWindow({width:280,height:160})}catch(e){return}
+const d=w.document;d.head.innerHTML='<title>Timer</title><style>html,body{margin:0;height:100%;overflow:hidden;background:#070a18;color:#fff;font-family:"Hind Siliguri",system-ui,sans-serif}#x{height:100%;box-sizing:border-box;padding:4vmin 6vmin;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2vmin;opacity:.2;filter:blur(1.2px);transition:opacity 1s,filter 1s}#x.on{opacity:.85;filter:none;transition-duration:.2s}#n{font-size:11vmin;font-weight:600;white-space:nowrap}#c{font-size:min(40vmin,26vw);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}#p{width:100%;height:2.5vmin;border-radius:9px;background:#ffffff22}#p i{display:block;height:100%;border-radius:9px}</style>';
+d.body.innerHTML='<div id="x" class="on"><div id="n"></div><div id="c"></div><div id="p"><i></i></div></div>';
+const q=i=>d.getElementById(i);let h;const wake=()=>{q('x').classList.add('on');clearTimeout(h);h=w.setTimeout(()=>q('x').classList.remove('on'),2500)};
+d.addEventListener('mousemove',wake);d.addEventListener('pointerdown',wake);d.documentElement.addEventListener('mouseleave',()=>{clearTimeout(h);h=w.setTimeout(()=>q('x').classList.remove('on'),900)});wake();
+const up=()=>{tick();q('n').textContent=$('nl').textContent;q('c').textContent=$('cd').textContent;const i=q('p').firstChild;i.style.width=$('pb').style.width;i.style.background=getComputedStyle($('p-home')).getPropertyValue('--k')};
+up();w.setInterval(up,1000);w.addEventListener('pagehide',()=>w=null)}})();
+
+/* একাধিক AI: যে আগে লিখতে শুরু করে তার উত্তর */
+const EXTRA=[{id:'groq',name:'Groq',url:'https://api.groq.com/openai/v1/chat/completions',model:'openai/gpt-oss-120b',more:{reasoning_effort:'low'}},{id:'or',name:'OpenRouter',url:'https://openrouter.ai/api/v1/chat/completions',model:'openrouter/free',more:{}}];
+async function oai(p,body,cb,signal){const msgs=[{role:'system',content:body.systemInstruction.parts[0].text},...body.contents.map(c=>({role:c.role=='model'?'assistant':'user',content:c.parts.map(x=>x.text||'').join(' ')}))];
+const r=await fetch(p.url,{method:'POST',signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+LS('g:k_'+p.id)},body:JSON.stringify({model:p.model,messages:msgs,stream:true,...p.more})});
+if(!r.ok)throw new Error(p.name+' '+r.status+' '+(await r.text()).slice(0,120));
+const rd=r.body.getReader(),dc=new TextDecoder();let buf='',full='';for(;;){const{done,value}=await rd.read();if(done)break;buf+=dc.decode(value,{stream:true});const L=buf.split('\n');buf=L.pop();for(const l of L){if(!l.startsWith('data:'))continue;try{const t=JSON.parse(l.slice(5)).choices[0].delta.content;if(t){full+=t;cb(full)}}catch(e){}}}
+if(!full)throw new Error(p.name+': empty');return full}
+async function gsc(body,cb){const t0=Date.now(),last=body.contents[body.contents.length-1].parts,q=last.map(p=>p.text||'').join(' ');
+const img=last.some(p=>p.inlineData),ex=img?[]:EXTRA.filter(p=>LS('g:k_'+p.id));let win='',sec='';
+const hard=q.length>60||/[0-9০-৯=+×÷^√]|অঙ্ক|অংক|সমাধান|ব্যাখ্যা|কেন|কীভাবে|কিভাবে|সূত্র|প্রমাণ|নির্ণয়|যোগ|বিয়োগ|গুণ|ভাগ|solve|explain|why|how/i.test(q);
+const run=list=>{const ac=list.map(()=>new AbortController());return Promise.any(list.map((x,i)=>x.f(t=>{if(!t)return;if(!win){win=x.name;sec=((Date.now()-t0)/1000).toFixed(1);ac.forEach((a,j)=>j!=i&&a.abort())}if(win==x.name)cb(t)},ac[i].signal).then(r=>{if(!r||(win&&win!=x.name))throw new Error(x.name+': skipped');win=x.name;return r}))).catch(e=>{throw e.errors?e.errors[0]:e})};
+const G={name:'Gemini',f:f=>gsc0(body,f)},O=ex.map(p=>({name:p.name,f:(f,sig)=>oai(p,body,f,sig)}));let r;
+// কঠিন প্রশ্নে আগে Gemini (ভেবে উত্তর), না পারলে অন্যরা; সাধারণ কথায় সবাই একসাথে
+if(hard&&O.length){try{r=await run([G])}catch(e){if(win)throw e;r=await run(O)}}else r=await run([G,...O]);
+gsc.sec=sec||((Date.now()-t0)/1000).toFixed(1);gsc.who=win;return r}
+(function(){const pane=document.querySelector('.pane[data-s=key]');EXTRA.forEach(p=>{const d=document.createElement('div');d.innerHTML=`<label>${p.name} API key</label><input type="password" autocomplete="off">`;const i=d.querySelector('input');i.value=LS('g:k_'+p.id)||'';i.onchange=()=>LS('g:k_'+p.id,i.value.trim());pane.appendChild(d)})})();
+</script><script src="login.js"></script></body></html>
