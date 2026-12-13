@@ -182,6 +182,12 @@ main{padding-inline:46px}
 .hero .ring svg{width:100%;height:100%}.hero .ring #cd{font-size:19cqmin;line-height:1.3}.hero .nx,.hero #gp{padding-block:8px}.hero button.b{padding-block:9px}
 .hero #nl{line-height:1.35}#nr{font-size:18px;font-weight:600;color:var(--tx);line-height:1.5}
 .line time{font-size:15px;color:#c4c6d6}
+
+/* v22: live wallpaper */
+#wp,#wpd{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#wp{object-fit:cover;object-position:center;z-index:-2}#wpd{z-index:-1;background:linear-gradient(180deg,#05071299,#0507124d 35%,#05071299)}
+body::after{display:none}
+.gl,.hero,.side .cl,.it,.dy,.seg button{background:#0c0f1f8c}.nav,.snav,.savebar,#al,#ar{background:#0c0f1fb3}
+body{text-shadow:0 1px 3px #000a}
 </style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Noto+Sans+Bengali:wght@500;700&family=Baloo+Da+2:wght@500;700&family=Tiro+Bangla&display=swap"></head><body>
 <div class="app">
 <header class="top"><div class="logo"><svg class="ic" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11.500V17c3 2.500 9 2.500 12 0v-5.500M22 9v6"/></svg></div><div><h1 data-t="title">HSC ২০২৭ স্টাডি কোচ</h1><small id="dt"></small></div><div class="sp"></div>
@@ -203,7 +209,7 @@ main{padding-inline:46px}
 <dialog id="sd"><h2 style="margin:0 0 12px" data-t="dlg">📚 আজ কোন বিষয় কখন</h2><div id="hsl"></div><div class="row"><button class="b g" onclick="sd.close()" data-t="close">বন্ধ করো</button></div></dialog>
 <div id="hd" style="position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#000c;border:1px solid var(--gb);padding:8px 16px;border-radius:99px;display:none;z-index:9;font-size:14px;max-width:90vw"></div>
 <script>
-const APP_VER=21;
+const APP_VER=22;
 try{if(!localStorage.getItem('g:m20')){localStorage.setItem('g:loc','1');localStorage.setItem('g:vo','1');localStorage.setItem('g:m20','1')}}catch(e){}
 const $=i=>document.getElementById(i),m=s=>{const[a,b]=s.split(':');return a*60+ +b};
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
@@ -459,4 +465,11 @@ addEventListener('pointerup',v=>{if(x===null)return;const dx=v.clientX-x;if(Math
 addEventListener('pointercancel',()=>x=null);
 addEventListener('wheel',v=>{if(!act()||skip(v.target)||Date.now()<w)return;const d=Math.abs(v.deltaX)>Math.abs(v.deltaY)?v.deltaX:v.deltaY;if(Math.abs(d)<12)return;w=Date.now()+450;go(d>0?1:-1)},{passive:true});
 $('p-set').addEventListener('click',()=>setTimeout(ui,30));setInterval(ui,400)})();
+
+/* লাইভ ওয়ালপেপার: ফোনে wall-phone.mp4 (না থাকলে wall.mp4), ল্যাপটপে wall.mp4 */
+(async()=>{const v=document.createElement('video'),dim=document.createElement('div');v.id='wp';dim.id='wpd';v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('aria-hidden','true');document.body.prepend(v,dim);
+const get=async n=>{try{const key=new URL(n,location.href.split('?')[0]).href;let c=null;try{c=await caches.open('coach-app')}catch(e){}
+let r=c&&await c.match(key);if(!r){r=await fetch(n+'?c=1');if(r.status!==200)return null;if(c)await c.put(key,r.clone()).catch(()=>{})}return URL.createObjectURL(await r.blob())}catch(e){return null}};
+const u=(matchMedia('(max-width:860px) and (orientation:portrait)').matches&&await get('wall-phone.mp4'))||await get('wall.mp4')||'wall.mp4';
+v.src=u;const play=()=>v.play().catch(()=>{});play();addEventListener('pointerdown',play,{once:true})})();
 </script></body></html>
