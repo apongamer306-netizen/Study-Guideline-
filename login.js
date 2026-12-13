@@ -1,7 +1,7 @@
 /* লগ ইন + OTP + API key ধাপ (Supabase ইমেইল OTP)
    শুধু নিচের দুটো লাইন বদলাতে হবে */
 (function(){
-const SU='YOUR_SUPABASE_URL';      // যেমন https://abcd1234.supabase.co
+const SU='https://mlpvxdlgdudgxugodyos.supabase.co';
 const SK='YOUR_SUPABASE_ANON_KEY'; // anon public key (পাবলিক, ঝুঁকি নেই)
 
 if(/^YOUR_/.test(SU)||/^YOUR_/.test(SK)){console.warn('login.js: Supabase URL/key বসানো হয়নি, লগ ইন বন্ধ আছে');return}
