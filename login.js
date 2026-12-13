@@ -2,9 +2,13 @@
    শুধু নিচের দুটো লাইন বদলাতে হবে */
 (function(){
 const SU='https://mlpvxdlgdudgxugodyos.supabase.co';
-const SK='YOUR_SUPABASE_ANON_KEY'; // anon public key (পাবলিক, ঝুঁকি নেই)
+const SK='sb_publishable_BYgxeotApT4G6g5mIa3dkQ_S6GbZw3Y';
 
 if(/^YOUR_/.test(SU)||/^YOUR_/.test(SK)){console.warn('login.js: Supabase URL/key বসানো হয়নি, লগ ইন বন্ধ আছে');return}
+
+/* ---------- নতুন ভার্সনে সব পুরোনো ডাটা একবার মুছে নতুন করে শুরু ---------- */
+const RESET='r1'; // আবার সবার ডাটা মুছতে চাইলে এটা বদলে r2, r3 করো
+try{if(localStorage.getItem('g:reset')!==RESET){localStorage.clear();localStorage.setItem('g:reset',RESET);location.reload();return}}catch(e){}
 
 /* ---------- স্টাইল ---------- */
 const st=document.createElement('style');st.textContent=`
@@ -39,6 +43,7 @@ const st=document.createElement('style');st.textContent=`
 
 const au=document.createElement('div');au.id='au';au.hidden=true;document.body.appendChild(au);
 const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const allKeys=()=>PV.every(p=>!!LS(p.store));
 const sess=()=>{try{return JSON.parse(LS('g:sess'))}catch(e){return null}};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 
@@ -108,20 +113,21 @@ const PV=[
 {id:'or',n:'OpenRouter',lk:'https://openrouter.ai/keys',store:'g:k_or',test:k=>fetch('https://openrouter.ai/api/v1/auth/key',bear(k))}];
 function viewKeys(){au.hidden=false;
 au.innerHTML=`<div class="auc"><h2>AI key দাও</h2><p>নিচের লিংকে চাপলে ব্রাউজারে ফ্রি key-এর পাতা খুলবে। key কপি করে এখানে বসাও, তারপর কনফার্ম চাপো। key শুধু এই ডিভাইসে থাকে।</p>
-${PV.map(p=>{const has=!!LS(p.store);return `<div class="kr ${has?'ok':''}" id="kr-${p.id}"><div class="h"><b>${p.n}</b>${p.req?'<span class="rq">দরকার</span>':'<span class="rq" style="color:#a9aecb">ইচ্ছামতো</span>'}<a href="${p.lk}" target="_blank" rel="noopener">ফ্রি key নাও ↗</a></div>
+${PV.map(p=>{const has=!!LS(p.store);return `<div class="kr ${has?'ok':''}" id="kr-${p.id}"><div class="h"><b>${p.n}</b><span class="rq">দরকার</span><a href="${p.lk}" target="_blank" rel="noopener">ফ্রি key নাও ↗</a></div>
 <div class="f"><input type="password" autocomplete="off" placeholder="${has?'সেভ করা আছে':'key এখানে পেস্ট করো'}"><button class="b g">কনফার্ম</button></div><div class="s" style="color:${has?'#8affc8':''}">${has?'✔ সেভ করা আছে':''}</div></div>`}).join('')}
-<button class="b go" id="kgo" ${LS('g:key')?'':'disabled'}>অ্যাপে ঢোকো</button></div>`;
+<div class="er" id="kct" style="color:#a9aecb"></div><button class="b go" id="kgo" disabled>অ্যাপে ঢোকো</button></div>`;
 PV.forEach(p=>{const r=$('kr-'+p.id),inp=r.querySelector('input'),bt=r.querySelector('button'),s=r.querySelector('.s');
 bt.onclick=async()=>{const v=inp.value.trim();if(!v){s.style.color='#ff8a8a';s.textContent='আগে key পেস্ট করো।';return}
 bt.disabled=true;s.style.color='#a9aecb';s.textContent='যাচাই হচ্ছে…';
 try{const rs=await p.test(v);if(!rs.ok)throw new Error('key ঠিক নেই');LS(p.store,v);if(p.id=='gem'){S.key=v;$('k1').value=v}else{const q=document.querySelectorAll('.pane[data-s=key] input[type=password]');q.forEach(x=>{if(x!==$('k1')&&x.parentNode.textContent.includes(p.n))x.value=v})}
-r.classList.add('ok');s.style.color='#8affc8';s.textContent='✔ কনফার্ম হয়েছে';inp.value='';inp.placeholder='সেভ করা আছে';netUI();$('kgo').disabled=!LS('g:key')}
+r.classList.add('ok');s.style.color='#8affc8';s.textContent='✔ কনফার্ম হয়েছে';inp.value='';inp.placeholder='সেভ করা আছে';netUI();kst()}
 catch(e){r.classList.remove('ok');s.style.color='#ff8a8a';s.textContent=e.message=='key ঠিক নেই'?'✖ key ঠিক নেই, আবার দেখো।':'✖ যাচাই হয়নি, ইন্টারনেট দেখো।'}
 bt.disabled=false};
 inp.onkeydown=x=>{if(x.key=='Enter')bt.click()}});
+const kst=()=>{const n=PV.filter(p=>LS(p.store)).length;$('kgo').disabled=n<PV.length;$('kct').textContent=n<PV.length?`${n}/${PV.length} টা কনফার্ম হয়েছে। সবগুলো হলে অ্যাপে ঢুকতে পারবে।`:'সবগুলো কনফার্ম হয়েছে ✔'};kst();
 $('kgo').onclick=()=>{au.hidden=true;au.innerHTML='';netUI()}}
 
-function after(){LS('g:key')?(au.hidden=true,au.innerHTML='',netUI()):viewKeys()}
+function after(){allKeys()?(au.hidden=true,au.innerHTML='',netUI()):viewKeys()}
 
 /* ---------- সেটিংসে লগ আউট ও key বদল ---------- */
 (function(){const pane=document.querySelector('.pane[data-s=me]');if(!pane)return;const d=document.createElement('div');
@@ -130,5 +136,5 @@ const s=sess();$('lgm').textContent=s?'লগ ইন আছে: '+s.e:'';
 $('lgk').onclick=viewKeys;$('lgo').onclick=()=>{LS('g:sess','');location.reload()}})();
 
 /* ---------- শুরু ---------- */
-if(!sess())viewAuth();else if(!LS('g:key'))viewKeys();
+if(!sess())viewAuth();else if(!allKeys())viewKeys();
 })();
